@@ -1,0 +1,58 @@
+/* Include the last setting in the visible navigation even on 320 px devices. */
+@media(max-width:480px){
+  #settings-menu{
+    display:grid;
+    grid-template-columns:1fr 1.14fr 1fr;
+    gap:2px;
+    padding:6px;
+    min-width:0;
+  }
+  #settings-menu button{
+    padding:6px 2px;
+    font-size:clamp(12px,3.6vw,14px);
+    text-align:center;
+    min-height:42px;
+  }
+  .app-header #fv-tools,.app-header .header-right [data-page="settings"]{
+    width:42px;
+    height:42px;
+  }
+  #studio-shell .mirror-top [data-action="immersive"],#immersive .full-exit{
+    min-height:42px;
+  }
+  #wardrobe-search,#ai-input,.settings-content .form-control{
+    font-size:16px;
+  }
+  .v9-wardrobe-selects{
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  }
+  .v9-wardrobe-selects .form-control{
+    min-width:0;
+    padding-inline:8px;
+    font-size:clamp(13px,3.9vw,16px);
+  }
+}
+@media(max-width:360px){
+  .v9-auth-screen .v9-hero-zh{font-size:17px}
+  .v9-auth-screen .v9-corner-brand{letter-spacing:.12em}
+}
+/* Leave room for all three registration fields on short phones. Keep scrolling
+   available if accessibility settings, a keyboard or form feedback need more. */
+@media(max-width:540px) and (max-height:755px){
+  .v9-auth-screen .v9-editorial-left{
+    gap:12px;
+    padding:15px 20px 13px;
+  }
+  .v9-auth-screen .v9-hero-en{
+    font-size:clamp(25px,7.9vw,38px);
+    margin-bottom:8px;
+    line-height:1.15;
+  }
+  .v9-auth-screen .v9-hero-zh{margin-bottom:0}
+  .v9-auth-screen .v9-auth-rail{gap:11px;padding-top:12px}
+  .v9-auth-screen .v9-auth-tabs{margin-bottom:15px}
+  .v9-auth-screen .v9-auth-sub{margin-bottom:13px}
+  .v9-auth-screen .v9-auth-form{gap:12px}
+  .v9-auth-screen .v9-auth-field{gap:5px}
+  .v9-auth-screen .v9-auth-submit{margin-top:2px}
+}

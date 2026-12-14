@@ -1,0 +1,135 @@
+/* One review surface with a fixed action row and independently scrollable content. */
+#intake-dialog {
+  color:var(--ink);
+  margin:auto;
+  background:var(--paper);
+  width:min(890px,calc(100% - 32px));
+  max-width:none;
+  max-height:calc(100dvh - 36px);
+  padding:0;
+  border:1px solid var(--stroke);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-float);
+  overflow:hidden;
+}
+#intake-dialog[open]{display:flex;flex-direction:column}
+#intake-dialog::backdrop{background:rgba(21,20,16,.44)}
+#intake-dialog *{box-sizing:border-box}
+#intake-dialog fieldset{border:0;padding:0;margin:0;min-width:0}
+#intake-dialog p{font-size:13px;line-height:1.6;margin:0;overflow-wrap:anywhere;color:#62626a}
+#intake-dialog button{cursor:pointer}
+#intake-dialog button:disabled{opacity:.55;cursor:wait}
+#intake-dialog[aria-busy=true]{cursor:progress}
+#intake-dialog .intake-head,#intake-dialog .intake-foot{
+  background:var(--paper);padding:18px 24px;display:flex;gap:12px;justify-content:space-between;
+  align-items:center;flex-shrink:0;
+}
+#intake-dialog .intake-head{border-bottom:1px solid var(--stroke)}
+#intake-dialog h2,#intake-dialog h3{line-height:1.4;font-weight:600;letter-spacing:-.015em;margin:0 0 3px}
+#intake-dialog h2{font-size:23px}
+#intake-dialog h3{font-size:19px}
+#intake-dialog .intake-x{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;
+  color:var(--ink-2);background:var(--surface-subtle);font:24px/1 sans-serif;flex-shrink:0
+}
+#intake-dialog .intake-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 24px}
+#intake-dialog .intake-foot{border-top:1px solid var(--stroke);padding-block:14px}
+#intake-dialog .intake-foot:has(.intake-actions:empty):has(#intake-notice:empty){display:none}
+#intake-dialog #intake-notice{max-height:75px;overflow:auto;color:var(--green)}
+#intake-dialog #intake-notice[data-error=true]{color:var(--danger)}
+#intake-dialog .intake-actions,#intake-dialog .intake-bar{
+  display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;align-items:center
+}
+#intake-dialog .intake-btn,#intake-dialog .intake-mini button{
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1.35;
+  min-height:44px;padding:8px 14px;color:var(--ink);background:var(--paper);border:1px solid var(--stroke-strong);
+  border-radius:var(--radius-sm);font-weight:500;transition:background-color .16s ease,transform .16s ease
+}
+#intake-dialog .intake-btn:hover,#intake-dialog .intake-x:hover{background:var(--surface-hover)}
+#intake-dialog .intake-btn:active{transform:scale(.975)}
+#intake-dialog .intake-primary,#intake-dialog .intake-bar .intake-btn[aria-pressed=true]{
+  background:var(--ink);border-color:var(--ink);color:#fff
+}
+#intake-dialog .intake-primary:hover{background:var(--ink-2)}
+#intake-dialog .intake-start{
+  text-align:center;border:1px dashed #b7b4a9;border-radius:var(--radius-lg);padding:56px 16px;
+  background:var(--bg)
+}
+#intake-dialog .intake-start svg{margin-bottom:12px}
+#intake-dialog .intake-start button{margin-top:24px;min-width:150px}
+#intake-dialog .intake-strip{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+#intake-dialog .intake-strip>.intake-btn{flex-shrink:0}
+#intake-dialog .intake-mini{
+  display:flex;overflow-x:auto;gap:10px;padding:3px;position:relative;
+  min-width:0;scrollbar-width:thin;
+}
+#intake-dialog .intake-mini button{
+  position:relative;width:55px;height:64px;padding:3px;flex-shrink:0;
+  background:var(--surface-subtle);border-color:transparent
+}
+#intake-dialog .intake-mini button[aria-pressed=true]{border:2px solid var(--ink)}
+#intake-dialog .intake-mini span{
+  position:absolute;bottom:2px;left:2px;background:rgba(255,255,255,.92);
+  border-radius:5px;padding:1px 4px;font-size:11px
+}
+#intake-dialog .intake-mini img{height:100%;width:100%;object-fit:contain;border-radius:6px}
+#intake-dialog .intake-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  align-items:start;gap:28px
+}
+#intake-dialog .intake-art{display:grid;gap:12px;min-width:0}
+#intake-dialog .intake-stage{
+  background:var(--surface-subtle);border-radius:var(--radius-md);
+  height:clamp(230px,38dvh,415px);display:grid;place-items:center;min-width:0;
+  padding:14px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+}
+#intake-dialog #intake-preview,#intake-dialog .intake-stage>img{max-height:100%;max-width:100%;display:block}
+#intake-dialog .intake-crop{touch-action:none;cursor:crosshair}
+#intake-dialog .intake-art .intake-bar button{flex:1 0 auto}
+#intake-dialog .intake-range,#intake-dialog .intake-check{
+  display:flex;align-items:center;gap:10px;min-height:40px;line-height:1.6;
+  font-size:13px;color:#54545c
+}
+#intake-dialog .intake-range input{flex:1;min-width:45px}
+#intake-dialog .intake-fields{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px
+}
+#intake-dialog .intake-form{margin:0;min-width:0}
+#intake-dialog .intake-form label:not(.intake-check){
+  display:grid;gap:5px;min-width:0;font-size:13px;
+  font-weight:500;line-height:1.5;color:var(--ink-2)
+}
+#intake-dialog .intake-form input:not([type=checkbox]),#intake-dialog select{
+  min-width:0;width:100%;height:44px;padding:9px 10px;border-radius:var(--radius-sm);
+  border:1px solid var(--stroke-strong);font-size:14px;color:var(--ink);background:var(--paper)
+}
+#intake-dialog .intake-form input[type=checkbox]{width:18px;height:18px}
+#intake-dialog .intake-form summary{
+  cursor:pointer;min-height:44px;padding-block:11px;font-size:14px;
+  border-block:1px solid var(--stroke);color:var(--ink-2)
+}
+#intake-dialog .intake-form details[open] summary{margin-bottom:14px}
+#intake-dialog .intake-full{grid-column:1/-1}
+#intake-dialog .intake-ai{margin-top:15px;display:grid;gap:7px}
+#intake-dialog .intake-ai p{font-size:12px}
+#intake-dialog .intake-parts{display:grid;gap:14px}
+@media(max-width:760px){
+  #intake-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:16px}
+  #intake-dialog .intake-head,#intake-dialog .intake-scroll,#intake-dialog .intake-foot{padding:12px 14px}
+  #intake-dialog .intake-foot{flex-direction:column;align-items:stretch;gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #intake-dialog #intake-notice:empty{display:none}
+  #intake-dialog .intake-actions button{flex:1 0 auto;padding-inline:8px}
+  #intake-dialog .intake-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  #intake-dialog h2{font-size:20px}
+  #intake-dialog .intake-form input:not([type=checkbox]),#intake-dialog select{font-size:16px;padding-inline:7px}
+  #intake-dialog .intake-form input[type=date]{font-size:13px}
+  #intake-dialog .intake-stage{height:clamp(160px,27dvh,260px);padding:7px}
+  #intake-dialog .intake-art{gap:6px}
+  #intake-dialog .intake-bar button{padding-inline:9px}
+  #intake-dialog .intake-strip{margin-bottom:8px}
+  #intake-dialog .intake-mini button{width:46px;height:50px}
+  #intake-dialog .intake-start{padding:36px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #intake-dialog .intake-btn{transition:none;transform:none}
+}

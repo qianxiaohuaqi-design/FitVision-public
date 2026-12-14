@@ -1,0 +1,10 @@
+# Python 3.11; direct runtime dependencies captured from the audited environment.
+# Direct pins; use requirements-lock.txt for the tested Windows/Python 3.11 closure.
+aiohttp==3.14.4
+fastapi==0.141.1
+cryptography==51.0.1
+nicegui==3.15.0
+openai==2.51.0
+Pillow==13.0.0
+python-multipart==0.0.32
+qrcode==8.2

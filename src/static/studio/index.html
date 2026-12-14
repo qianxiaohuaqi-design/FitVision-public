@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FitVision · 试衣工作台</title>
+<meta name="theme-color" content="#f6f4ef">
+<meta name="apple-mobile-web-app-title" content="FitVision">
+<link rel="manifest" href="/studio/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/studio/app-180.png">
+<link rel="stylesheet" href="/studio/look-room.css">
+<style>
+:root{--cream:#FDFBF7;--paper:#FFFFFF;--sand:#F7F4EE;--sand2:#F3EFE6;--ink:#18181B;--muted:#71717A;--stroke:#E7E2D8;--gold:#C59B27;--danger:#B54742;--green:#477A61;--shadow:0 20px 50px rgba(35,29,22,.09)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--cream)}
+body{background-image:radial-gradient(circle at 10% 8%,#F4EEE4 0%,transparent 40%),linear-gradient(#FDFBF8,#F5F2EC)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.modal-open{overflow:hidden}.serif{font-family:Georgia,"Times New Roman",serif}.muted{color:var(--muted)}.small{font-size:12px}.micro{font-size:10px}.caps{font-size:10px;letter-spacing:.23em;font-weight:700;text-transform:uppercase}
+.app-header{height:76px;padding:0 3.2%;border-bottom:1px solid var(--stroke);display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(253,251,247,.92);position:relative;z-index:8;backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;user-select:none}.monogram{display:grid;place-items:center;width:36px;height:36px;background:var(--ink);color:#F8F5EE;font-family:Georgia,serif;border-radius:50%;font-size:14px}.brand-title{font:700 24px Georgia,serif;letter-spacing:-.04em}.brand-tag{letter-spacing:.2em;font-size:9px;font-weight:700;color:#9A8E7A;margin-top:4px}
+.nav{display:flex;gap:6px;align-items:center;padding:5px;background:#F1EEE7;border-radius:999px}.nav button{border:none;border-radius:999px;color:#68645D;background:transparent;padding:11px 17px;font-weight:600;font-size:13px;white-space:nowrap}.nav button.active{background:#1C1B19;color:white;box-shadow:0 3px 12px #0001}.nav button:hover:not(.active){background:#e8e2d9}
+.header-right{display:flex;align-items:center;gap:10px}.proto-pill{font-size:11px;color:#846E48;background:#F5EAD2;border:1px solid #E8D8B5;border-radius:999px;padding:7px 11px;white-space:nowrap}.iconbtn{border:1px solid var(--stroke);background:#fff;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:17px;color:#3E3B36}.iconbtn:hover{border-color:#AAA08F}
+main{width:min(1600px,96%);margin:auto}.view{display:none}.view.active{display:block}.page-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:34px 0 22px}.page-heading h1{font:500 42px Georgia,"Noto Serif SC",serif;letter-spacing:-.045em;margin:6px 0 10px}.page-heading p{margin:0;color:#817A72;font-size:13px;line-height:1.6}
+.btn{border:1px solid var(--stroke);background:#fff;border-radius:999px;padding:11px 18px;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:#B9B09D}.btn.dark{background:var(--ink);border-color:var(--ink);color:white}.btn.dark:hover{background:#313032}.btn.gold{background:#AB852D;border-color:#AB852D;color:white}.btn.danger{color:#AA3D3D;border-color:#E8C5C0;background:#FFF7F5}.btn.tiny{padding:8px 13px;font-size:11px}.btn.ghost{background:transparent;border-color:transparent}.btn:disabled{transform:none}
+.statusline{display:flex;gap:8px;align-items:center;color:#857D70;font-size:12px}.statusdot{height:7px;width:7px;background:#BAAE9A;display:inline-block;border-radius:50%}.statusdot.running{background:#6FC4A2;box-shadow:0 0 0 4px #6FC4A222}.statusdot.connecting{background:#EBC078}
+/* Studio: only the mirror is structurally permanent. Tool panels are overlays. */
+.studio-topline{height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 1%}.studio-title{font:500 26px Georgia,serif}.studio-sub{color:#908A80;font-size:11px;letter-spacing:.1em;margin-top:4px}.studio-shell{position:relative;min-height:690px;height:calc(100vh - 160px);max-height:890px;border:1px solid #413D3B;border-radius:28px;background:radial-gradient(ellipse at 50% 26%,#444249,#1D1D20 49%,#0D0E11 100%);overflow:hidden;box-shadow:0 28px 65px #201B1938;color:white;isolation:isolate}
+.studio-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 90%,#CAB38626,transparent 34%),linear-gradient(90deg,#0006,transparent 16% 84%,#0006);z-index:0}.studio-shell:after{content:"";position:absolute;left:20%;right:20%;bottom:65px;height:80px;border-radius:50%;background:#0009;filter:blur(35px);z-index:0;pointer-events:none}
+.mirror-top{position:absolute;top:28px;left:30px;right:30px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;z-index:4}.overline{font-size:10px;letter-spacing:.25em;color:#C6C1B9;font-weight:700}.mirror-title{font:400 26px Georgia,serif;margin:10px 0 0}.mirror-status{display:inline-flex;align-items:center;gap:10px;background:#0006;border:1px solid #ffffff2a;border-radius:999px;padding:9px 14px;font-size:11px;backdrop-filter:blur(15px)}.mirror-chip{color:#DFD4BD}
+.figure-stage{height:100%;width:100%;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none;transition:transform .35s ease}.studio-shell.panel-visible .figure-stage{transform:translateX(-9%)}.figure-stage svg{height:min(82%,730px);max-height:760px;width:min(90%,600px);filter:drop-shadow(0 10px 35px #0006)}.figure-stage .coatcolor{transition:fill .3s}
+.stage-caption{position:absolute;left:33px;bottom:143px;z-index:4;max-width:400px}.stage-caption strong{display:block;font:400 26px Georgia,serif;margin-bottom:8px}.stage-caption span{font-size:12px;color:#C3BDB6;line-height:1.7}.selected-info{position:absolute;top:108px;left:30px;z-index:4;background:#ffffff10;border:1px solid #ffffff27;border-radius:14px;padding:12px 14px;max-width:260px;backdrop-filter:blur(10px)}.selected-info small{display:block;color:#C9C1B2;font-size:10px;letter-spacing:.1em;margin-bottom:5px}.selected-info span{font-size:13px}
+.dock{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:5px;padding:7px;border:1px solid #FFFFFF48;border-radius:999px;background:rgba(250,248,244,.96);box-shadow:0 12px 45px #0006;max-width:calc(100% - 24px)}.dock button{border:0;background:transparent;border-radius:999px;color:#302D2B;padding:11px 16px;font-size:12px;font-weight:700;white-space:nowrap}.dock button:hover{background:#EFECE7}.dock button.active{background:#E8E1D3}.dock button.main-cta{background:#1D1C1E;color:white;padding:13px 22px}.dock button.main-cta.stop{background:#AA4341}.dock button:disabled{opacity:.45}.dock-divider{height:24px;width:1px;background:#D7D2CC;margin:0 4px}
+/* In-place side panel */
+.panel{position:absolute;top:18px;right:18px;bottom:100px;width:min(370px,40%);background:#FDFBF8;box-shadow:0 15px 50px #0005;border:1px solid #EDE8DF;z-index:6;border-radius:22px;color:var(--ink);padding:20px;display:none;flex-direction:column;gap:16px;overflow:hidden;animation:panelin .25s ease}@keyframes panelin{from{opacity:.6;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}.panel.open{display:flex}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel-head h3{margin:0;font:500 26px Georgia,serif}.closex{border:0;background:transparent;color:#6F6C67;font-size:24px;line-height:1;padding:4px 7px}.form-control{border:1px solid #DED9D1;border-radius:12px;padding:12px 14px;background:#fff;width:100%;font-size:13px;color:#282625}.form-control:focus{border-color:#9C8B6D;outline:0}.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--stroke);background:#fff;padding:7px 11px;border-radius:999px;font-size:11px;color:#655F56}.pill.active{background:#222020;color:white;border-color:#222020}.panel-items{overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;padding:1px 3px 4px 0;flex:1}.mini-garment{border:1px solid #E7E0D5;border-radius:13px;background:#fff;overflow:hidden;text-align:left;color:#3B3531;padding:0 0 10px}.mini-garment.selected{outline:2px solid var(--gold);outline-offset:-2px}.mini-garment .swatch{display:flex;align-items:center;justify-content:center;height:117px;background:linear-gradient(140deg,#F4F0E9,#EAE5DB);font-size:40px;font-family:Georgia,serif;color:#B0A596}.mini-garment b{display:block;font-size:11px;padding:9px 9px 2px}.mini-garment small{font-size:10px;color:#9A8D7B;padding:0 9px}.panel-footer{border-top:1px solid var(--stroke);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-lite{display:flex;flex-direction:column;flex:1;min-height:0;gap:12px}.chat-bubble{padding:13px 14px;border-radius:16px;font-size:13px;line-height:1.65;max-width:95%;background:#F3F0EA;align-self:flex-start}.chat-bubble.me{align-self:flex-end;background:#242322;color:white}.chipline{font-size:11px;background:#F3EEE6;padding:9px 10px;border-radius:10px;color:#746E64}.chat-lite .spacer{flex:1}.panel-compose{display:flex;gap:5px;align-items:stretch}.panel-compose input{min-width:0;flex:1}
+/* generic pages */
+.page-card{border:1px solid var(--stroke);background:rgba(255,255,255,.94);border-radius:22px;box-shadow:0 8px 30px #30251909}.wardrobe-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;flex-wrap:wrap}.controlset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wardrobe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:20px 0 30px}.wardrobe-card{overflow:hidden;border:1px solid #E7DFD1;border-radius:19px;background:white;position:relative;box-shadow:0 5px 18px #00000009}.wardrobe-card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.large-swatch{height:216px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#FCF9F2,#EBE6DB 70%)}.dress-svg{width:100px;height:150px;filter:drop-shadow(0 12px 10px #0002)}.card-data{padding:15px 16px}.card-data h3{font-size:14px;margin:0 0 8px}.card-actions{display:flex;gap:7px;padding:0 14px 15px;flex-wrap:wrap}.corner-action{position:absolute;right:9px;top:9px;width:30px;height:30px;border:1px solid #DCD7CA;border-radius:50%;background:#ffffffd9;font-size:15px}
+/* assistant */
+.ai-layout{display:grid;grid-template-columns:210px minmax(0,1fr) 245px;min-height:650px;margin-bottom:28px;gap:0;overflow:hidden}.ai-sidebar{padding:20px;border-right:1px solid var(--stroke);background:#F9F6F0}.thread{display:block;width:100%;text-align:left;background:transparent;border:0;padding:12px;margin:4px 0;border-radius:10px;font-size:12px;color:#645E56}.thread.active{background:#EAE4D9;color:#1E1B18;font-weight:700}.ai-center{display:flex;flex-direction:column;min-width:0}.ai-center header{padding:20px 25px;border-bottom:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center;gap:15px}.ai-messages{flex:1;overflow:auto;padding:26px 30px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(#fff,#FCFAF7)}.ai-messages .chat-bubble{max-width:75%;font-size:14px}.ai-compose{border-top:1px solid var(--stroke);padding:15px 25px;background:#fff}.ai-compose textarea{min-height:72px;resize:vertical}.ai-context{border-left:1px solid var(--stroke);background:#F9F7F2;padding:22px}.context-piece{padding:13px;border-radius:12px;background:white;border:1px solid var(--stroke);margin:10px 0;font-size:12px}
+/* settings/help */
+.settings-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:23px;margin-bottom:36px}.settings-menu{padding:14px;display:flex;flex-direction:column;gap:4px;align-self:start}.settings-menu button{border:none;background:transparent;text-align:left;padding:13px;border-radius:11px;color:#615C54;font-size:13px}.settings-menu button.active{background:#ECE6DA;color:#26211C;font-weight:700}.settings-content{padding:26px 30px;min-height:460px}.settings-content h2{font:500 28px Georgia,serif;margin:5px 0 8px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #EEE9E0;padding:20px 0}.field-label{font-weight:700;font-size:13px;margin-bottom:5px}.field-help{font-size:12px;line-height:1.55;color:#857F76}.field-input{width:min(365px,100%)}.help-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:35px}.help-card{padding:24px 28px}.help-card h3{font:500 25px Georgia,serif;margin:10px 0}.help-card p{line-height:1.7;font-size:13px;color:#81796B}.help-card button{margin-top:14px}
+/* dialog + toast */
+.modal-shade{position:fixed;inset:0;background:#1614149b;z-index:80;display:none;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(8px)}.modal-shade.show{display:flex}.modal{width:min(480px,100%);background:#fff;border-radius:24px;padding:30px;box-shadow:0 25px 100px #0005}.modal h2{font:500 29px Georgia,serif;margin:0 0 12px}.modal p{color:#79746D;line-height:1.7;font-size:13px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px;flex-wrap:wrap}.modal .detail{padding:15px;border:1px solid #E9DFD2;border-radius:13px;background:#F9F6F1;font-size:12px;line-height:1.8;color:#635C52}.modal input{margin-top:9px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#252323;color:#fff;padding:13px 20px;border-radius:12px;z-index:100;box-shadow:0 16px 45px #0004;font-size:13px;display:none;max-width:90vw}.toast.show{display:block}
+/* fullscreen */
+#immersive{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at center,#353439,#050608 78%);display:none;color:white}#immersive.active{display:block}.full-figure{display:grid;place-items:center;height:100%}.full-figure svg{height:90%;max-width:80%}.full-exit{position:absolute;top:25px;right:26px;z-index:3}.full-title{position:absolute;top:28px;left:36px;z-index:3;color:#DDD5C6;font-size:11px;letter-spacing:.21em}.full-dock{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;background:#1F2021BB;border:1px solid #ffffff3b;display:flex;align-items:center;gap:5px;border-radius:999px;padding:8px;max-width:90%;backdrop-filter:blur(14px)}.full-dock button{border:none;border-radius:999px;padding:11px 17px;background:transparent;color:white;white-space:nowrap;font-size:12px}.full-dock button:hover{background:#ffffff24}
+.footer-note{padding:13px 0 22px;text-align:center;font-size:11px;color:#A29A8E}
+@media(max-width:1200px){.nav button{padding:10px 11px}.wardrobe-grid{grid-template-columns:repeat(3,1fr)}.ai-layout{grid-template-columns:175px minmax(0,1fr)}.ai-context{display:none}}
+@media(max-width:840px){.app-header{height:auto;min-height:70px;padding:14px 3%;flex-wrap:wrap}.nav{width:100%;order:3;justify-content:center}.nav button{flex:1;padding:11px 6px}.proto-pill{display:none}main{width:94%}.studio-shell{min-height:580px;height:73vh}.studio-shell.panel-visible .figure-stage{transform:translateX(0)}.panel{width:min(410px,94%);right:3%;top:12px;bottom:95px}.dock button{padding:9px;font-size:11px}.dock{overflow:auto;justify-content:start;left:10px;right:10px;transform:none}.dock button.main-cta{padding:12px 14px}.stage-caption{display:none}.wardrobe-grid{grid-template-columns:repeat(2,1fr)}.settings-layout{grid-template-columns:1fr}.settings-menu{display:flex;flex-direction:row;overflow-x:auto}.settings-menu button{white-space:nowrap}.ai-layout{grid-template-columns:1fr}.ai-sidebar{display:none}.help-grid{grid-template-columns:1fr}.page-heading h1{font-size:32px}}
+@media(max-width:500px){.brand-title{font-size:21px}.nav{overflow-x:auto;justify-content:flex-start}.nav button{font-size:11px;min-width:max-content}.studio-shell{height:72vh;min-height:500px;border-radius:17px}.mirror-top{top:16px;left:16px;right:16px}.mirror-title{font-size:21px}.selected-info{top:100px;left:15px;max-width:200px}.wardrobe-grid{grid-template-columns:1fr 1fr;gap:8px}.large-swatch{height:125px}.card-data{padding:11px}.card-actions{padding:0 8px 10px}.card-actions .btn{font-size:10px;padding:8px 10px}.ai-messages{padding:16px}.page-heading{padding:20px 0}.panel{bottom:84px}.dock button{padding:8px 7px}.statusline{display:none}}
+
+/* V3: mirror dimensions are entirely independent of the wardrobe overlay. */
+.figure-stage{transform:none!important;transition:none!important}.studio-shell.panel-visible .figure-stage{transform:none!important}
+.studio-shell{min-height:630px;height:calc(100vh - 162px);max-height:930px}
+.figure-stage svg{width:min(70%,530px);max-height:80%}
+.panel#studio-wardrobe-panel{width:284px;max-width:284px;top:18px;right:18px;bottom:105px;padding:13px 9px 10px 14px;border-radius:19px;gap:7px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#studio-wardrobe-panel .panel-head{padding:6px 5px 0 2px}#studio-wardrobe-panel .panel-head h3{font-size:22px;margin:5px 0 0}#studio-wardrobe-panel .closex{font-size:22px}
+.panel-tip{font-size:10px;margin:2px 0 7px;line-height:1.5;color:#8C8070}
+.game-closet{display:flex;gap:6px;flex:1;min-height:0}.closet-main{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}.closet-search{padding:9px 10px;font-size:11px;border-radius:10px}.closet-quick-tools{display:flex;gap:5px}.mini-tool{border:1px solid var(--stroke);border-radius:999px;background:#fff;padding:6px 8px;font-size:10px;color:#60594F;white-space:nowrap;flex:1}.mini-tool.active{background:#282524;color:#fff;border-color:#282524}.closet-category-title{font:600 11px Arial,sans-serif;letter-spacing:.13em;color:#746958;padding:3px 1px}
+#studio-wardrobe-panel .panel-items{display:flex;flex-direction:column;overflow-y:auto;gap:7px;min-height:0;align-content:initial;padding:1px 2px 3px 0;scrollbar-width:thin}
+.closet-row{width:100%;border:1px solid #EAE3D9;background:#fff;border-radius:12px;padding:5px 6px;display:flex;align-items:center;gap:7px;text-align:left;min-height:69px;color:#262422;transition:border-color .16s,background .16s}.closet-row:hover{border-color:#C4AF8B}.closet-row.selected{border-color:#BA9D5E;background:#FAF6ED;box-shadow:inset 0 0 0 1px #C6AA69}.closet-row .closet-art{width:48px;height:56px;background:#F1ECE4;display:grid;place-items:center;border-radius:8px;flex-shrink:0;overflow:hidden}.closet-art svg{height:51px;width:41px}.closet-row .closet-meta{flex:1;min-width:0}.closet-meta b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.closet-meta small{display:block;color:#877C6D;font-size:9px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.closet-meta .pickstate{color:#946F35}.closet-actions{display:flex;flex-direction:column;align-items:center;gap:6px}.closet-actions button{border:0;background:transparent;color:#968878;font-size:16px;line-height:1;padding:3px}.closet-actions button.hearted{color:#C59B27}.closet-actions button:hover{color:#211E1A}
+.closet-rail{flex:0 0 38px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none}.closet-rail button{width:36px;min-height:37px;background:#F2EEE8;border:1px solid #E9E1D6;border-radius:10px;color:#6C6257;display:grid;place-items:center;position:relative}.closet-rail button.active{background:#292725;color:#fff;border-color:#292725}.closet-rail .rail-icon{font-size:17px;line-height:1}.closet-rail button span:last-child{font-size:8px;line-height:1.1;margin-top:2px}.closet-bottom{border-top:1px solid var(--stroke);padding:10px 2px 2px;display:flex;flex-direction:column;gap:7px;color:#877768;font-size:10px}.text-link{background:transparent;border:0;color:#24211F;text-align:left;font-size:10px;text-decoration:underline;cursor:pointer;padding:0}
+.companion-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 20px}.companion-tab{font-size:13px;padding:13px 17px;border:1px solid #E7E2D8;background:#fff;color:#5A554E;border-radius:15px;font-weight:700}.companion-tab.active{background:#22201F;color:#fff;border-color:#22201F}.companion-tab small{font-size:9px;opacity:.66;display:block;margin-top:4px;font-weight:500}.companion-subview{padding:30px;min-height:530px;margin-bottom:45px}.companion-subview[hidden]{display:none}.subview-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:24px;border-bottom:1px solid var(--stroke);margin-bottom:24px}.subview-heading h2{font:500 36px Georgia,serif;margin:10px 0}.subview-heading p{color:#867C70;font-size:13px;line-height:1.6;margin:0}.phase-tag{font:600 10px Arial,sans-serif;background:#F4ECD9;color:#92744D;border-radius:99px;padding:6px 10px;vertical-align:middle;white-space:nowrap}.role-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.role-card{border:1px solid var(--stroke);border-radius:18px;background:#FBF9F5;padding:21px;display:flex;flex-direction:column;gap:12px}.role-portrait{background:radial-gradient(circle at 40% 32%,#e6d6c4,#c6b8a5 75%,#b29c82);height:150px;display:grid;place-items:center;font:normal 58px Georgia,serif;color:#4F443D;border-radius:14px}.role-card h3{font:500 25px Georgia,serif;margin:2px 0}.role-card p{font-size:12px;line-height:1.7;color:#81766B;margin:0;flex:1}.role-editor{margin-top:24px;border:1px solid var(--stroke);background:#F9F5EF;border-radius:18px;padding:22px}.role-editor[hidden]{display:none}.role-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.role-form .wide{grid-column:1/-1}.field-label{font-size:11px;font-weight:700;color:#5C5146;letter-spacing:.03em;margin-bottom:7px}.role-form label{display:block}.role-form textarea,.detail-stack textarea{resize:vertical}.form-actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end}.detail-stack{display:grid;gap:16px}.relationship-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.actionbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.section-split{border-top:1px solid var(--stroke);margin-top:31px;padding:25px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:18px}.section-split h3{margin:8px 0 0;font-size:26px;font-weight:400}.memory-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.memory-note{background:#FBF8F3;border:1px solid #EAE2D6;border-radius:15px;padding:18px;min-height:110px}.memory-note strong{font-size:13px}.memory-note p{font-size:12px;line-height:1.7;color:#6F675F}.memory-note .memo-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#9A8975;font-size:10px}.diary-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:25px}.diary-side{border-right:1px solid var(--stroke);padding-right:22px}.diary-list{display:grid;gap:8px;margin-top:18px;max-height:400px;overflow:auto}.diary-entry{border:1px solid var(--stroke);border-radius:12px;background:white;padding:14px;text-align:left}.diary-entry.active{background:#F5EFE4;border-color:#BA9E74}.diary-entry b{display:block;font-size:12px}.diary-entry small{display:block;color:#978977;font-size:10px;margin-top:4px}.diary-paper{background:linear-gradient(#fffefa,#f8f3e9);border:1px solid #EDE4D5;border-radius:17px;min-height:450px;padding:24px 30px;display:flex;flex-direction:column}.diary-top{display:flex;justify-content:space-between;gap:10px}.diary-title{font:400 32px Georgia,serif;outline:none!important;border:0;background:transparent;color:#27221D;padding:18px 0;width:100%;border-bottom:1px solid #E4DBCC}.diary-text{font-size:14px;line-height:2;border:0;outline:none!important;background:transparent;min-height:230px;width:100%;resize:vertical;flex:1;color:#4E463C;padding:20px 0}.diary-actions{justify-content:flex-end;border-top:1px solid #E6DDCF;padding-top:14px}.diary-actions .danger{margin-left:auto}
+[data-action="wardrobe-favorites"].active{background:#2A2521;color:#fff}.selected-outfit-tray{padding:12px 16px;border:1px dashed #D7C7AE;border-radius:13px;background:#FBF5EA;font-size:12px;color:#635849;margin:16px 0}.heart-corner{position:absolute;top:12px;left:12px;border:1px solid #DAD0C3;background:#FFF9;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:18px;color:#A89988}.heart-corner.active{color:#C59B27}.wardrobe-card .corner-action{right:12px;left:auto}
+#studio-ai-panel{width:320px;max-width:320px}
+@media(max-width:1180px){.panel#studio-wardrobe-panel{width:min(375px,calc(100% - 24px));max-width:none;top:14px;bottom:96px;right:12px;background:#FDFBF7}.panel#studio-wardrobe-panel:before{content:'窄屏独立选衣模式';position:absolute;bottom:11px;right:8px;color:#87796A;font-size:9px}.figure-stage svg{width:min(65%,500px)}.studio-shell.panel-visible .figure-stage{opacity:1}}
+@media(max-width:760px){.role-cards{grid-template-columns:1fr}.role-form,.relationship-layout,.memory-cards,.diary-layout{grid-template-columns:1fr}.diary-side{border-right:0;border-bottom:1px solid var(--stroke);padding:0 0 18px}.companion-subview{padding:18px}.subview-heading{flex-direction:column;align-items:start}.subview-heading h2{font-size:27px}.companion-tab{font-size:11px;padding:11px}.companion-tabs{gap:6px}.figure-stage svg{width:min(77%,500px)}.studio-shell.panel-visible .figure-stage{visibility:hidden}.panel#studio-wardrobe-panel{left:9px;right:9px;top:9px;bottom:95px;width:auto}.panel#studio-ai-panel{left:9px;right:9px;top:9px;bottom:95px;width:auto;max-width:none}.diary-paper{padding:18px}}
+@media(max-width:540px){.panel#studio-wardrobe-panel{animation:none!important}.panel#studio-ai-panel{animation:none!important}.dock{max-width:calc(100% - 15px);left:8px;right:8px;bottom:15px;overflow-x:auto;scrollbar-width:thin;gap:2px}.dock button{font-size:10px;padding:9px 9px!important}.dock-divider{flex-shrink:0}.closet-row{min-height:66px}.closet-bottom{font-size:10px}.panel#studio-wardrobe-panel{top:8px;bottom:90px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none!important}*{scroll-behavior:auto!important}}
+
+
+/* V4 layout: boutique cream & ink preserved; only spatial and behavioral hierarchy changes. */
+#view-assistant .page-heading{padding:13px 0 12px;align-items:center}
+#view-assistant .page-heading h1{font-size:30px;margin:1px 0 2px}
+#view-assistant .page-heading p{font-size:12px;max-width:680px}
+#view-assistant .companion-tabs{margin:0 0 10px;gap:8px}
+#view-assistant .companion-tab{padding:9px 15px;border-radius:11px;font-size:12px}
+#view-assistant .companion-tab small{display:inline;padding-left:8px;font-size:9px}
+#view-assistant .ai-layout{grid-template-columns:185px minmax(0,1fr) 168px;min-height:calc(100vh - 235px);height:calc(100vh - 235px);margin-bottom:6px;border-radius:15px}
+#view-assistant .ai-center header{padding:10px 18px}
+#view-assistant .ai-messages{padding:19px 24px}
+#view-assistant .ai-compose{padding:12px 18px}
+#view-assistant .ai-compose textarea{min-height:48px;resize:vertical}
+#view-assistant .ai-context{padding:14px}
+#view-assistant .ai-sidebar{padding:13px}
+#view-assistant .page-card:not(.ai-layout){margin-top:4px}
+.character-secondary{display:flex;align-items:center;gap:7px;background:#F6F1E9;border:1px solid #E8DFD3;padding:7px;border-radius:12px;margin:-2px 0 12px}
+.character-secondary[hidden]{display:none}
+.character-secondary button{font-size:12px;border:0;background:transparent;color:#685E52;padding:10px 15px;border-radius:8px;cursor:pointer}
+.character-secondary button.active{background:#232120;color:white}
+.character-secondary>span{margin-left:auto;color:#A59A8C;font-size:10px;padding-right:8px}
+.panel#studio-wardrobe-panel{width:284px;max-width:284px}
+.quick-all{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:6px}
+.quick-all button{font-size:10px!important;padding:5px 8px!important}
+.quick-all span{font-size:9px}
+.look-draft{border-top:1px solid #E7DFD3;padding:9px 1px 5px;display:grid;gap:7px}
+.look-draft-head{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+#look-chips{display:flex;gap:5px;flex-wrap:wrap;max-height:78px;overflow:auto}
+.look-chip{display:inline-flex;align-items:center;gap:3px;background:#E9E1D5;border:1px solid #DED2C2;border-radius:99px;padding:4px 7px;font-size:9px}
+.look-chip button{border:0;background:none;cursor:pointer;color:#7A6D5C;padding:0 1px;font-size:12px}
+.look-actions{display:flex;gap:4px}.look-actions .btn{flex:1;font-size:9px;padding:7px 4px!important}
+.outfit-preview-list{margin:12px 0;border:1px solid #E7E1D9;border-radius:13px;overflow:hidden}
+.outfit-row-preview{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #E7E1D9;font-size:13px}.outfit-row-preview:last-child{border:0}.outfit-row-preview span{color:#827468}
+#dock-outfit{white-space:nowrap;border:1px solid #D0B38F;color:#6D5134;background:#FEF9EF}
+#closet-rail{gap:4px}
+#closet-rail button{min-height:45px}
+@media(max-width:1140px){#view-assistant .ai-layout{grid-template-columns:170px minmax(0,1fr)}#view-assistant .ai-context{display:none}}
+@media(max-width:800px){#view-assistant .ai-layout{grid-template-columns:1fr;height:calc(100dvh - 235px);min-height:470px}#view-assistant .ai-sidebar{display:none}#view-assistant .page-heading h1{font-size:24px}.character-secondary{overflow-x:auto}.character-secondary>span{display:none}}
+@media(max-width:540px){.panel#studio-wardrobe-panel{width:auto;max-width:none}.character-secondary button{white-space:nowrap;padding:10px}.look-draft{gap:4px}}
+
+/* V4.1: clearly accessible outfit-composition entry, independent from paid VTON */
+.combo-entry{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;border:1px solid #E6D8C2;background:#FCF6ED;padding:9px 13px;border-radius:15px;margin:0 0 12px;min-height:48px}
+.combo-entry-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:190px;font-size:12px;color:#342B23}
+.combo-entry-text span{font-size:10px;color:#8B7661}
+.combo-entry button{white-space:nowrap}
+.outfit-preview-shell{display:grid;grid-template-columns:minmax(190px,0.9fr) 1fr;gap:17px;align-items:start;margin:12px 0}
+.outfit-preview-canvas{max-width:100%;display:block;border:1px solid #D4C8B8;border-radius:12px;background:#fff;max-height:310px;margin:0 auto}
+.outfit-preview-caption{font-size:11px;line-height:1.6;color:#826F5B;padding-top:5px;text-align:center}
+@media(max-width:680px){.combo-entry{align-items:stretch}.combo-entry button{flex:1}.outfit-preview-shell{grid-template-columns:1fr}}
+
+/* V5: full-screen game-inspired navigation; original Atelier tokens preserved. */
+.selected-info{display:none!important}
+#studio-wardrobe-panel.closet-root-mode .game-closet{display:none}
+#studio-wardrobe-panel.closet-root-mode{padding:20px 16px 15px}
+#studio-wardrobe-panel .panel-head{flex-shrink:0}
+.closet-home{min-height:0;flex:1;display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding:4px 2px}
+.closet-home[hidden]{display:none!important}
+.closet-category-option{border:1px solid #E6DDD0;background:linear-gradient(115deg,#fffdfa,#F5F0E7);color:var(--ink);display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:13px;min-height:55px;text-align:left;transition:.17s}
+.closet-category-option:hover{border-color:#C9AD72;background:#F9F3E8;transform:translateX(-2px)}
+.closet-category-option .category-symbol{width:31px;height:31px;border-radius:10px;background:#EEE7DD;display:grid;place-items:center;font-size:16px;color:#655A50}
+.closet-category-option b{font-size:13px;font-weight:600;flex:1}
+.closet-category-option em{font-size:10px;color:#8E8172;font-style:normal}
+.closet-category-option .category-arrow{color:#A49989;font-size:14px}
+.closet-root-meta{margin:8px 2px 4px;border-top:1px solid #E9E0D4;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.closet-root-meta button{border:1px solid #DDD2C4;background:#fff;border-radius:999px;padding:9px 5px;font-size:11px;color:#6E5D4A}
+.closet-back{border:0;background:#F0EAE2;border-radius:9px;padding:8px 9px;font-size:11px;color:#493F35}
+#studio-wardrobe-panel:not(.closet-root-mode) .game-closet{display:flex}
+#studio-wardrobe-panel .closet-main>.closet-search{order:0}
+#studio-wardrobe-panel:not(.closet-root-mode) .panel-tip{margin:0}
+#studio-wardrobe-panel:not(.closet-root-mode) .closet-quick-tools{gap:3px}
+#studio-wardrobe-panel:not(.closet-root-mode) .quick-all{display:none}
+#studio-wardrobe-panel:not(.closet-root-mode) .closet-bottom{margin-top:auto}
+#studio-wardrobe-panel.closet-root-mode .panel-tip{margin-bottom:6px}
+#view-wardrobe .wardrobe-card.selected{border-color:#E7DFD1;box-shadow:0 5px 18px #00000009}
+#view-wardrobe .card-actions .btn{padding:9px 13px}
+#view-wardrobe .wardrobe-card .card-data .small.muted.selection-state{display:none}
+#view-assistant{width:calc(100vw - 36px);margin-left:calc(50% - 50vw + 18px);padding:10px 0 0}
+#view-assistant>.page-heading,#view-assistant>.companion-tabs,#view-assistant>#character-secondary{display:none!important}
+.companion-shell-v5{height:calc(100dvh - 100px);min-height:610px;display:grid;grid-template-columns:152px minmax(0,1fr);gap:10px}
+.companion-nav-v5{background:#F6F1E8;border:1px solid #E7DFD4;border-radius:17px;padding:16px 11px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.companion-nav-v5 .nav-caption{letter-spacing:.2em;color:#978572;font-size:10px;font-weight:700;margin:0 7px 10px}
+.companion-nav-v5 button{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:11px;padding:15px 9px;font-size:12px;color:#6B5E50;font-weight:600;display:flex;gap:9px;align-items:center;justify-content:flex-start}
+.companion-nav-v5 button.active{background:#242220;color:#fff}
+.companion-nav-v5 button:hover:not(.active){border-color:#D8CCB9;background:#FFF9F0}
+.companion-nav-v5 .companion-note{margin-top:auto;font-size:10px;line-height:1.65;color:#988C80;padding:8px}
+.companion-body-v5{min-width:0;min-height:0;display:flex;flex-direction:column}
+#view-assistant .ai-layout{height:100%!important;min-height:0!important;margin:0!important;border-radius:16px;grid-template-columns:182px minmax(0,1fr) 176px;overflow:hidden}
+#view-assistant .ai-sidebar{padding:14px}
+#view-assistant .ai-center header{padding:10px 16px}
+#view-assistant .ai-messages{padding:18px 22px}
+#view-assistant .ai-compose{padding:12px 15px}
+#view-assistant .ai-compose textarea{min-height:52px}
+#view-assistant .ai-context{padding:14px}
+#view-assistant .companion-subview{padding:25px 27px;overflow:auto;min-height:0;flex:1;margin:0;border-radius:16px}
+#companion-roles .role-card{cursor:pointer;transition:.2s}
+#companion-roles .role-card:hover{border-color:#C7AB7A;transform:translateY(-1px)}
+#companion-roles .role-card .controlset button:nth-child(2){display:none}
+.v5-detail-view{height:100%;min-height:0;padding:23px 28px;overflow:auto;border-radius:16px;background:white;border:1px solid var(--stroke)}
+.v5-detail-view[hidden]{display:none!important}
+.v5-breadcrumb{border:0;background:none;color:#897664;font-size:12px;padding:6px 0 17px;text-align:left}
+.v5-role-hero{display:flex;align-items:center;gap:23px;border-bottom:1px solid #EEE5DA;padding:8px 0 23px;margin-bottom:19px}
+.v5-avatar{height:95px;width:95px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#E7D4C5,#C3A49B);font:60px Georgia,serif;color:#54483E;flex-shrink:0}
+.v5-role-hero h2{font:500 34px Georgia,serif;margin:4px 0 5px}
+.v5-role-hero p{font-size:13px;color:#817569;margin:0}
+.v5-role-hero .right-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.v5-role-nav{display:flex;gap:7px;border-bottom:1px solid #EDE5DA;padding-bottom:13px;margin-bottom:18px;flex-wrap:wrap}
+.v5-role-nav button{border:1px solid #E9E1D5;background:white;color:#726557;padding:10px 14px;border-radius:10px;font-size:12px}
+.v5-role-nav button.active{background:#292523;color:white;border-color:#292523}
+.v5-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.v5-profile-cell{border:1px solid #E9DFD1;border-radius:14px;background:#FCFAF6;padding:18px;min-height:112px}
+.v5-profile-cell b{display:block;font-size:13px;margin-bottom:12px}
+.v5-profile-cell p{margin:0;color:#777066;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.v5-section-content .companion-subview{border:0!important;padding:0!important;box-shadow:none!important;display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.v5-section-content .companion-subview .subview-heading h2{font-size:25px}
+.v5-section-content .companion-subview .subview-heading{padding-bottom:15px;margin-bottom:15px}
+.v5-section-content .companion-subview .phase-tag{font-size:9px}
+.v5-section-content #companion-memory #memory-role,.v5-section-content #companion-diary #diary-role{display:none}
+.v5-section-content #companion-memory #memory-role+.fake{display:none}
+.v5-edit-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.v5-edit-form label{display:block;font-size:12px;font-weight:700;color:#5E5148}
+.v5-edit-form input,.v5-edit-form textarea{display:block;margin-top:9px;font-weight:400}
+.v5-edit-form .full{grid-column:1/-1}
+.v5-edit-footer{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--stroke);padding-top:19px}
+.v5-role-helper{background:#F7F1E7;border:1px solid #E4D5BD;border-radius:12px;padding:14px;color:#7A6856;font-size:12px;line-height:1.7}
+@media(max-width:1300px){#view-assistant .ai-layout{grid-template-columns:170px minmax(0,1fr)}#view-assistant .ai-context{display:none}}
+@media(max-width:820px){#view-assistant{width:96%;margin:0 auto}.companion-shell-v5{height:calc(100dvh - 155px);min-height:580px;display:flex;flex-direction:column}.companion-nav-v5{padding:8px;flex-direction:row;align-items:center;gap:5px;border-radius:12px}.companion-nav-v5 .nav-caption,.companion-nav-v5 .companion-note{display:none}.companion-nav-v5 button{width:auto;padding:10px 12px;white-space:nowrap}.companion-body-v5{flex:1;min-height:0}#view-assistant .ai-layout{grid-template-columns:1fr}.v5-detail-view{padding:15px}.v5-profile-grid{grid-template-columns:1fr}.v5-role-hero{flex-wrap:wrap}.v5-role-hero .right-actions{margin-left:0;width:100%}.v5-edit-form{grid-template-columns:1fr}}
+@media(max-width:520px){#view-assistant .ai-layout{min-height:500px}.v5-role-hero h2{font-size:26px}.v5-avatar{width:72px;height:72px;font-size:46px}.v5-role-nav button{font-size:10px;padding:8px}.closet-category-option{padding:9px 11px;min-height:48px}}
+
+</style>
+<style>
+/* V9 role memory: style additions; unchanged Atelier colors and other pages */
+.v9-editor-card{min-width:0}.v9-sidebar .v8-file{text-align:left;cursor:pointer}
+.v9-file-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.v9-file-head h3{margin:6px 0!important}.v9-switch{border:1px solid #d8cfbf;background:#f2ede4;border-radius:22px;padding:9px 13px;cursor:pointer;color:#554a3b;font-size:11px}.v9-switch.on{background:#e6efe4;border-color:#bad0b6;color:#436643}.v9-help,.v9-small{font-size:11px;line-height:1.8;color:#948577}
+.v9-sections{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:19px}.v9-section{background:#f9f5ee;border:1px solid #e9e0d3;border-radius:16px;padding:15px;min-width:0}.v9-section p{font-size:11px;line-height:1.8;color:#857869}.v9-title{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}.v9-title h4{font-size:17px;font-weight:500;font-family:Georgia,serif;margin:0;color:#22201f}.v9-memories{display:grid;gap:9px;max-height:280px;overflow:auto;scrollbar-width:thin}.v9-memory-item{display:flex;justify-content:space-between;align-items:start;gap:8px;background:white;border:1px solid #e9e1d6;padding:10px;border-radius:11px}.v9-memory-item span{font-size:11px;line-height:1.7;color:#50473f}.v9-memory-item button{white-space:nowrap}
+.v9-history{margin-top:18px;padding-top:19px;border-top:1px solid #e8ded2}.v9-history-grid{display:grid;grid-template-columns:minmax(165px,230px) 1fr;gap:13px}.v9-history-list{display:grid;gap:7px;align-content:start;max-height:260px;overflow:auto}.v9-ver{background:#fff;border:1px solid #e6dbcf;border-radius:10px;padding:9px;text-align:left;cursor:pointer;color:#2b2420}.v9-ver.active{background:#f0e8dc;border-color:#bca47f}.v9-ver b{font-weight:600;font-size:11px;display:block}.v9-ver small{font-size:10px;color:#918374}.v9-history-preview{border:1px solid #eee4d8;border-radius:12px;background:#fff;padding:14px;min-width:0;min-height:110px}.v9-history-preview p{font-size:11px;line-height:1.7;color:#695d51}.v9-diff{margin-bottom:12px}.v9-diff p{margin:4px 0;padding:4px 7px;border-radius:4px;overflow-wrap:anywhere}.v9-diff .v9-add{background:#ecf7eb;color:#2d6234}.v9-diff .v9-del{background:#f9efed;color:#983f35}
+@media(max-width:1030px){.v9-sections{grid-template-columns:1fr}}
+@media(max-width:680px){.v9-history-grid{grid-template-columns:1fr}.v9-history-list{max-height:150px}.v9-file-head{align-items:flex-start}}
+
+</style>
+<style>.v9-item-acts{display:flex;flex-wrap:wrap;gap:5px;justify-content:end}.v9-item-acts .v8-mini{font-size:10px;padding:6px 7px}</style><meta name="fitvision-build" content="31bc026f8218"><link rel="stylesheet" href="/studio/v9-live.css?v=58cfd451d3ec">
+<link rel="stylesheet" href="/studio/mobile-studio.css"></head>
+<body class="v9-loading"><script src="/studio/v9-events.js?v=228ea385a0fc"></script>
+<header class="app-header" id="global-header">
+  <div class="brand" role="img" aria-label="FitVision Atelier"><span class="monogram">FV</span><div><div class="brand-title">FitVision</div><div class="brand-tag">ATELIER  /  DIGITAL FITTING</div></div></div>
+  <nav class="nav" aria-label="主要导航"><button data-page="studio" class="active">试衣工作台</button><button data-page="wardrobe">数字衣橱</button><button data-page="assistant">AI 伙伴</button></nav>
+  <div class="header-right"><span class="proto-pill">V4 交互样机 · 双模式 · 纯本地</span><button type="button" class="btn tiny v9-header-trial" data-action="stop-global-trial" hidden>停止试衣</button><button class="iconbtn" title="设置" aria-label="设置" data-page="settings">⚙</button><button class="iconbtn" title="帮助" aria-label="帮助" data-page="help">?</button></div>
+</header>
+<main>
+<section id="view-studio" class="view active">
+  <div class="studio-topline"><div><div class="studio-title">The Fitting Studio</div><div class="studio-sub">REAL-TIME MIRROR · PRIVATE WARDROBE</div></div><div class="statusline"><i id="studio-dot" class="statusdot"></i><span id="studio-status">待机 · 未连接云端</span></div></div>
+  <div class="combo-entry" aria-label="整套试穿入口">
+    <div class="combo-entry-text"><b>◇ 整套搭配试穿</b><span id="combo-entry-count">未选服装 · 可体验上装＋下装的组合参考图</span></div>
+    <button class="btn tiny" data-action="sample-outfit">试用示例搭配</button>
+    <button class="btn tiny dark" data-action="outfit-preview">生成组合参考图 ↗</button>
+  </div>
+  <div id="studio-shell" class="studio-shell">
+   <div class="mirror-top"><div><div class="overline">FITVISION / ATELIER</div><div class="mirror-title">A Mirror, Reimagined.</div></div><div><button class="btn tiny" style="background:#ffffff12;color:#eee;border-color:#ffffff44" data-action="immersive">⛶ 全屏镜面</button></div></div>
+   <div class="selected-info"><small>当前选中 · SELECTED</small><span id="studio-selected">尚未选择服装</span></div>
+   <div id="figure-stage" class="figure-stage">
+     <svg id="studio-figure" viewBox="0 0 380 670" role="img" aria-label="全身镜面画面位置示意，未连接摄像头">
+       <defs><linearGradient id="lightSkin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#CEB8A9"/><stop offset="1" stop-color="#8F7C74"/></linearGradient><linearGradient id="outfit" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#EFE4D3"/><stop offset="1" stop-color="#7B6B61"/></linearGradient></defs>
+       <ellipse cx="190" cy="638" rx="107" ry="12" fill="#000" opacity=".17"/>
+       <path d="M159 126Q140 116 146 76Q150 34 190 30Q232 34 234 76Q239 111 220 128L220 158H159Z" fill="#332F31"/>
+       <ellipse cx="190" cy="87" rx="37" ry="54" fill="url(#lightSkin)"/>
+       <path d="M151 81Q143 28 190 27Q234 30 228 82Q214 58 199 56Q168 75 151 81" fill="#2D2829"/>
+       <rect x="179" y="134" width="24" height="45" rx="11" fill="#AC9589"/>
+       <path d="M161 170L151 178Q122 187 114 227L100 363Q94 383 105 391Q119 395 124 376L145 277L149 395H231L237 277L255 380Q266 398 279 390Q288 379 280 355L266 223Q257 184 222 172L205 165Q193 181 177 167Z" fill="url(#outfit)" stroke="#d7c7b6" stroke-width="1"/>
+       <path d="M154 195L190 221L225 194L234 392H146Z" id="outfit-color" class="coatcolor" fill="#AAA095" opacity=".85"/>
+       <path d="M146 385Q141 441 151 500L147 612Q150 632 169 630L189 481L205 630Q225 634 228 610L225 497Q238 437 233 385Z" fill="#4A4A50"/>
+       <path d="M146 615Q138 644 156 644L184 642L183 627L169 617ZM207 630L207 643L236 646Q253 643 230 615L220 614Z" fill="#1A1A1B"/>
+       <path d="M163 173Q190 192 217 173M190 225V387" fill="none" stroke="#ffffff" opacity=".21" stroke-width="2"/>
+       <path d="M146 264Q156 310 148 382M237 265Q226 311 231 382" fill="none" stroke="#171717" opacity=".25" stroke-width="2"/>
+     </svg>
+   </div>
+   <div class="stage-caption"><strong>Style is personal.</strong><span>画面占据整个主工作区。选衣和对话仅在需要时展开，不再永久挤压试衣镜。</span></div>
+   <div class="dock" role="toolbar" aria-label="试衣操作工具栏"><button id="dock-wardrobe" data-action="panel-wardrobe">▦ 衣橱</button><button id="dock-ai" data-action="panel-ai">✧ AI 顾问</button><i class="dock-divider"></i><button id="dock-camera" data-action="camera">◉ 开启相机</button><button id="dock-tryon" class="main-cta" data-action="tryon">✧ 快速试穿</button><button id="dock-outfit" data-action="outfit-preview">◇ 整套合成预览</button><button data-action="mirror">⇆ 镜像</button><button data-action="snapshot">▣ 截图</button></div>
+   <aside class="panel" id="studio-wardrobe-panel" aria-label="换装游戏式衣橱">
+     <div class="panel-head"><div><div class="caps muted">DRESS-UP WARDROBE</div><h3>衣橱</h3></div><button class="closex" data-action="panel-close" aria-label="关闭选衣">×</button></div>
+     <p class="panel-tip">纵向选衣 · 不会自动开启付费会话</p>
+     <div class="game-closet">
+       <div class="closet-main">
+         <input id="panel-search" class="form-control closet-search" placeholder="搜索衣服或标签…" aria-label="搜索衣服" />
+         <div class="closet-quick-tools"><button id="closet-fav-filter" class="mini-tool" data-action="closet-favs" title="筛选收藏">♡ 收藏</button><button class="mini-tool" data-action="closet-outfits" title="查看套装">▤ 套装</button><button class="mini-tool" data-action="closet-filter" title="更多筛选">⚑ 筛选</button></div>
+         <div class="closet-category-title" id="closet-title">全部单品</div><div class="quick-all"><button class="mini-tool" data-closet-cat="全部">▦ 全部服装</button><span class="small muted">支持多槽位搭配</span></div>
+         <div class="panel-items" id="panel-garments" role="list"></div>
+         <div class="look-draft"><div class="look-draft-head"><strong>已选搭配</strong><button class="text-link" data-action="clear-outfit">清空</button></div><div id="look-chips">尚未选择</div><div class="look-actions"><button class="btn tiny" data-action="save-suit">保存套装</button><button class="btn tiny dark" data-action="outfit-preview">整套预览 ↗</button></div></div><div class="closet-bottom"><div id="panel-select-text">未选择服装</div><button class="text-link" data-page="wardrobe">管理衣橱 ↗</button></div>
+       </div>
+       <div class="closet-rail" id="closet-rail" role="tablist" aria-label="服装类型"></div>
+     </div>
+   </aside>
+   <aside class="panel" id="studio-ai-panel" aria-label="AI 快捷顾问面板">
+     <header class="panel-head">
+       <div class="v9-lite-identity"><span>AI 穿搭顾问</span><h3 id="lite-persona">穿搭伙伴</h3></div>
+       <div class="v9-lite-header-actions">
+         <button class="btn tiny" type="button" data-page="assistant">完整对话 ↗</button>
+         <button class="closex" type="button" data-action="panel-close" aria-label="关闭顾问">×</button>
+       </div>
+     </header>
+     <div class="v9-lite-context"><span>当前搭配</span><span id="lite-context">没有已选服装</span></div>
+     <div class="chat-lite" tabindex="0" role="region" aria-label="顾问聊天记录"></div>
+     <div class="v9-lite-composer">
+       <div class="panel-compose">
+         <textarea id="lite-input" class="form-control" rows="2" aria-label="向顾问提问" placeholder="问问上身效果或搭配建议…"></textarea>
+         <button class="btn dark tiny" type="button" data-action="lite-send">发送</button>
+       </div>
+     </div>
+   </aside>
+  </div>
+  <div class="footer-note">本原型所有画面、衣服和聊天为示意；不访问摄像头、不上传图片、不请求服务商、不产生费用。</div>
+</section>
+<section id="view-wardrobe" class="view">
+ <div class="page-heading"><div><div class="caps muted">MY COLLECTION</div><h1>Digital Wardrobe</h1><p>管理你的服装与套装；点击“去试衣”才进入实时试衣工作台。</p></div><div class="controlset"><button class="btn" id="wardrobe-suits-toggle" data-action="toggle-suits">查看套装</button><button class="btn" data-action="manage-tags">管理标签</button><button class="btn" data-action="wardrobe-favorites">♡ 只看收藏</button><button class="btn dark" data-action="import">＋ 导入服装</button></div></div>
+ <div class="page-card wardrobe-controls">
+  <form id="v9-wardrobe-search-form" role="search" aria-label="搜索数字衣橱">
+   <input id="wardrobe-search" type="search" class="form-control" aria-label="搜索名称或标签" placeholder="搜索名称或标签…">
+   <button type="submit" class="btn dark">搜索</button>
+  </form>
+  <div class="v9-wardrobe-selects">
+   <select id="wardrobe-sort" class="form-control" aria-label="排序"><option value="default">默认排序</option><option value="name">名称 A-Z</option><option value="category">按类别</option></select>
+   <select id="v9-wardrobe-category" class="form-control" aria-label="服装类别"></select>
+  </div>
+ </div>
+ <div id="wardrobe-grid" class="wardrobe-grid"></div>
+ <div id="suits-section" class="page-card" style="display:none;padding:22px;margin-bottom:36px"><div class="caps muted">OUTFIT COLLECTION</div><h2 class="serif">My Outfits</h2><p class="small muted">套装保留原有数据能力，此处展示编辑、查看和进入试衣的操作。</p><div class="controlset"><button class="btn" data-action="save-suit">＋ 将当前组合保存为套装</button><button class="btn" data-action="suit-demo">查看示例套装</button></div></div>
+</section>
+<section id="view-assistant" class="view">
+ <div class="page-heading"><div><div class="caps muted">ATELIER · AI COMPANION</div><h1>AI Companion Studio</h1><p>对话与角色档案分开。角色工坊管理人物设定、关系、记忆和日记。</p></div><div class="statusline"><span class="statusdot"></span>本演示无真实 LLM 接口</div></div>
+  <div class="companion-tabs" role="tablist" aria-label="AI 伙伴功能页">
+    <button class="companion-tab active" data-companion-tab="chat">✦ 角色对话 <small>当前阶段</small></button>
+    <button class="companion-tab" data-companion-tab="roles">♧ 角色工坊 <small>含设定、记忆与日记 · 规划 M5</small></button>
+  </div>
+  <div class="character-secondary" id="character-secondary" hidden aria-label="角色工坊二级导航"><button class="active" data-companion-tab="roles">人物设定</button><button data-companion-tab="memory">关系与记忆</button><button data-companion-tab="diary">角色日记</button><span>按角色独立保存 · 后续 M5 实施</span></div>
+  <div id="companion-chat" class="page-card ai-layout">
+   <aside class="ai-sidebar"><div class="caps muted" style="margin:5px 0 17px">CONVERSATIONS</div><button class="btn dark" style="width:100%" data-action="new-chat">＋ 新对话</button><div id="thread-list" style="margin-top:22px"></div></aside>
+   <section class="ai-center"><header><div><div class="caps muted">YOUR PERSONAL STYLIST</div><b id="ai-title" style="font:500 23px Georgia,serif;display:block;margin-top:6px">穿搭伙伴</b></div><div class="controlset"><select id="persona-select" class="form-control" style="width:163px"><option>穿搭伙伴</option></select><button class="btn tiny" data-action="back-studio">返回试衣</button></div></header>
+      <div class="ai-messages" id="ai-messages"></div>
+      <div class="ai-compose"><textarea id="ai-input" class="form-control" placeholder="这件衣服适合和什么颜色搭配？"></textarea><div class="controlset" style="justify-content:space-between;margin-top:10px"><span class="small muted">Enter 发送 · Shift+Enter 换行</span><div class="controlset"><button class="btn tiny" id="chat-stop" data-action="chat-stop" disabled>停止生成</button><button class="btn dark" data-action="send-chat">发送消息 ↗</button></div></div></div>
+   </section>
+   <aside class="ai-context"><div class="caps muted">OUTFIT CONTEXT</div><h3 class="serif" style="font-size:22px;font-weight:400;margin:15px 0 12px">当前穿搭</h3><div class="context-piece" id="ai-context">尚未选择服装</div><div class="small muted" style="line-height:1.7;margin-top:15px">A 阶段只传递名称、类别和已获授权的衣橱标签，不声称识别摄像头画面。</div></aside>
+ </div>
+ <section id="companion-roles" class="companion-subview page-card" hidden>
+   <div class="subview-heading"><div><div class="caps muted">CHARACTER LIBRARY</div><h2>角色工坊 <span class="phase-tag">未来阶段 · 交互预览</span></h2><p>角色是一组独立的数据，不只是切换一句提示词。每个角色的对话、记忆与日记分别归档。</p></div><button class="btn dark" data-action="role-new">＋ 创建角色</button></div>
+   <div id="role-cards" class="role-cards"></div>
+   <div id="role-editor" class="role-editor" hidden></div>
+ </section>
+ <section id="companion-memory" class="companion-subview page-card" hidden>
+   <div class="subview-heading"><div><div class="caps muted">RELATIONSHIP & MEMORY</div><h2>关系与记忆 <span class="phase-tag">未来阶段 · 交互预览</span></h2><p>关系设置和记忆按角色隔离，重要信息由用户主动确认后保存。</p></div><button class="btn dark" data-action="memory-new">＋ 添加记忆</button></div>
+   <div class="detail-stack"><div class="relationship-layout"><div><div class="field-label">当前角色</div><select id="memory-role" class="form-control" aria-label="选择记忆所属角色"></select></div><div><div class="field-label">你们的关系</div><select id="relationship-type" class="form-control"><option>朋友</option><option>私人造型顾问</option><option>虚构搭档</option><option>家人式伙伴</option><option>自定义关系</option></select></div><div><div class="field-label">角色对你的称呼</div><input id="relationship-nickname" class="form-control" placeholder="例如：小设计师"/></div></div><div><div class="field-label">你们之间的共同设定</div><textarea id="relationship-story" class="form-control" rows="3" placeholder="仅记录你愿意主动添加的关系背景…"></textarea></div><div class="actionbar"><button class="btn dark" data-action="relationship-save">保存关系设定（演示）</button><span class="muted small">只保存在本页临时状态，不写入项目。</span></div></div>
+   <div class="section-split"><div><div class="caps muted">APPROVED FACTS</div><h3 class="serif">已确认的角色记忆</h3></div><span class="small muted">不自动从全部聊天提取记忆</span></div><div id="memory-cards" class="memory-cards"></div>
+ </section>
+ <section id="companion-diary" class="companion-subview page-card" hidden>
+   <div class="subview-heading"><div><div class="caps muted">PRIVATE JOURNAL</div><h2>角色日记 <span class="phase-tag">未来阶段 · 交互预览</span></h2><p>角色视角的日记草稿与正式日记分开；可编辑、可审核、不默默自动发布。</p></div><button class="btn dark" data-action="diary-draft">✦ 生成日记草稿（模拟）</button></div>
+   <div class="diary-layout"><aside class="diary-side"><div class="field-label">角色日记簿</div><select class="form-control" id="diary-role"></select><div class="field-label" style="margin-top:18px">筛选日期</div><input class="form-control" id="diary-date" type="date"/><div id="diary-list" class="diary-list"></div></aside><section class="diary-paper"><div class="diary-top"><div class="caps muted">A PAGE FROM OUR STORY</div><span class="small muted" id="diary-state">选择左侧日记，或生成草稿</span></div><input id="diary-title" class="diary-title" placeholder="今天的日记标题" aria-label="日记标题"/><textarea id="diary-text" class="diary-text" placeholder="角色写下的故事会显示在这里。草稿由你审阅后才能保存。" aria-label="日记正文"></textarea><div class="actionbar diary-actions"><button class="btn" data-action="diary-reset">取消草稿</button><button class="btn dark" data-action="diary-save">确认保存（演示）</button><button class="btn danger" data-action="diary-delete">删除当前日记</button></div></section></div>
+ </section>
+</section>
+<section id="view-settings" class="view"><div class="page-heading"><div><div class="caps muted">PREFERENCES & TRUST</div><h1>Settings</h1><p>服务商和模型配置集中在这里，试衣工作台不承担复杂设置。</p></div></div>
+<div class="settings-layout"><aside class="page-card settings-menu" id="settings-menu"><button class="active" data-section="provider">试衣引擎</button><button data-section="llm">AI 模型</button><button data-section="safety">隐私与费用</button><button data-section="appearance">界面偏好</button></aside><section id="settings-content" class="page-card settings-content"></section></div></section>
+<section id="view-help" class="view"><div class="page-heading"><div><div class="caps muted">SUPPORT & GUIDE</div><h1>Help & Diagnostics</h1><p>说明、状态和诊断独立呈现，旧文档中的过时路径不再直接展示给用户。</p></div></div>
+<div class="help-grid"><div class="page-card help-card"><div class="caps muted">01 / GET STARTED</div><h3>开始一次试衣</h3><p>打开工作台 → 选择服装 → 明确授权后连接摄像头和云端 → 实时换装 → 手动停止。</p><button class="btn" data-page="studio">进入试衣工作台</button></div><div class="page-card help-card"><div class="caps muted">02 / AI STYLIST</div><h3>与造型顾问对话</h3><p>设置模型 → 查看当前穿搭信息 → 选择角色 → 新建或继续会话。视觉分析将在 B 阶段实现。</p><button class="btn" data-page="assistant">进入 AI 造型顾问</button></div><div class="page-card help-card"><div class="caps muted">03 / DIAGNOSTICS</div><h3>连接与故障排查</h3><p>区分浏览器权限、服务商鉴权、真实视频帧与云端会话状态，不用简单 Ping 代表服务可用。</p><button class="btn" data-action="diagnose">查看设计中的状态提示</button></div><div class="page-card help-card"><div class="caps muted">04 / SAFETY</div><h3>隐私与费用</h3><p>未明确授权前不调用计费接口，不上传摄像头画面；云端停止以服务商验证为准。</p><button class="btn" data-page="settings" data-goto-section="safety">查看安全设置</button></div></div></section>
+</main>
+<div id="immersive" role="dialog" aria-label="沉浸式试衣镜设计预览"><div class="full-title">FITVISION / FULLSCREEN MIRROR · DESIGN DEMO</div><button class="btn full-exit" data-action="immersive-exit">× 退出全屏 Esc</button><div class="full-figure" id="full-figure"></div><div class="full-dock"><button data-action="immersive-exit">返回工作台</button><button data-action="snapshot">▣ 截图</button><button data-action="mirror">⇆ 镜像</button><button data-action="panel-wardrobe">▦ 衣橱</button><button data-action="panel-ai">✧ 顾问</button><button data-action="tryon" id="full-tryon">✧ 开始试衣</button></div></div>
+<div id="modal-shade" class="modal-shade" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title"></h2><div id="modal-body"></div><div id="modal-actions" class="modal-actions"></div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* All data and events below are local to this design preview. No network, camera or storage APIs. */
+const garments=[
+ {id:1,name:'米白羊绒外套',category:'外套',tone:'#A79C8B',shape:'coat',tags:['极简','通勤']},
+ {id:2,name:'烟灰色西装裤',category:'下装',tone:'#55575A',shape:'pants',tags:['正装','都市']},
+ {id:3,name:'午夜蓝连衣裙',category:'连衣裙',tone:'#414A69',shape:'dress',tags:['优雅','晚宴']},
+ {id:4,name:'燕麦色针织衫',category:'上装',tone:'#C0B299',shape:'top',tags:['温柔','日常']},
+ {id:5,name:'焦糖色短外套',category:'外套',tone:'#987159',shape:'coat',tags:['复古']},
+ {id:6,name:'深蓝直筒牛仔裤',category:'下装',tone:'#47627C',shape:'pants',tags:['休闲']},
+ {id:7,name:'奶油白长筒袜',category:'袜子',tone:'#E9E3D8',shape:'socks',tags:['学院','冬季']},
+ {id:8,name:'黑色玛丽珍鞋',category:'鞋',tone:'#262529',shape:'shoes',tags:['复古','约会']},
+ {id:9,name:'珍珠项链',category:'饰品',tone:'#ECE1CB',shape:'accessory',tags:['优雅','日常']},
+ {id:10,name:'香槟色耳饰',category:'饰品',tone:'#CBAB74',shape:'accessory',tags:['优雅','晚宴']},
+ {id:11,name:'杏色短袜',category:'袜子',tone:'#D5BDB0',shape:'socks',tags:['休闲']},
+ {id:12,name:'浅色乐福鞋',category:'鞋',tone:'#B99D7A',shape:'shoes',tags:['通勤']},
+ {id:13,name:'浅蓝牛仔外套',category:'外套',tone:'#8EAAC0',shape:'coat',tags:['日常','春季']},
+ {id:14,name:'白色衬衫',category:'上装',tone:'#DAD6C9',shape:'top',tags:['通勤','经典']},
+ {id:15,name:'黑色半身裙',category:'下装',tone:'#313139',shape:'pants',tags:['优雅']},
+];
+let selected=null, previewSession=false, cameraOn=false, mirrored=true, panel=null, page='studio', filter='全部', wardrobeFilter='全部', role='穿搭伙伴', settingsSection='provider', wardrobeSuits=false;
+let threads=[{id:1,name:'穿搭咨询',role:'穿搭伙伴',messages:[]}];let currentThread=1;
+const $=id=>document.getElementById(id);
+let svgGarment=(g)=>`<svg class="dress-svg" viewBox="0 0 120 160" aria-hidden="true"><defs><linearGradient id="g${g.id}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${g.tone}"/><stop offset="1" stop-color="#242628"/></linearGradient></defs>${g.shape==='pants'?`<path d="M33 9H86L97 143H69L58 70L48 143H20Z" fill="url(#g${g.id})" stroke="#353436"/>`:g.shape==='dress'?`<path d="M45 8Q60 20 74 8L91 42L77 55L96 144H23L43 55L28 42Z" fill="url(#g${g.id})" stroke="#353436"/>`:`<path d="M42 8Q60 19 78 8L106 43L89 63L81 48L82 149H36L38 48L21 63L5 43Z" fill="url(#g${g.id})" stroke="#353436"/>`}<path d="M47 15Q60 30 72 15" fill="none" stroke="#ffffff88" stroke-width="2"/></svg>`;
+function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(window.toastTm);window.toastTm=setTimeout(()=>e.classList.remove('show'),3300)}
+function showModal(title, body, buttons){$('modal-title').textContent=title;$('modal-body').innerHTML=body;$('modal-actions').innerHTML='';buttons.forEach(b=>{const el=document.createElement('button');el.type='button';el.className='btn '+(b.variant||'');el.textContent=b.text;el.onclick=()=>{if(b.fn)b.fn();if(b.close!==false)closeModal()};$('modal-actions').appendChild(el)});$('modal-shade').classList.add('show');document.body.classList.add('modal-open')}
+function closeModal(){$('modal-shade').classList.remove('show');document.body.classList.remove('modal-open')}
+function navigate(p,extra,skipGuard=false){if(p!=='studio'&&page==='studio'&&previewSession&&!skipGuard){showModal('当前仍在试衣中', '<p>真实应用不允许静默离开后继续产生云端费用。请先停止并确认远端会话已结束。</p><div class="detail">本设计稿仅模拟会话，没有实际计费。</div>', [{text:'继续留在试衣页'},{text:'演示停止并离开',variant:'dark',fn:()=>{previewSession=false;renderPhase();navigate(p,extra,true)}}]);return}if(p!=='studio'&&page==='studio')closePanel();if($('immersive').classList.contains('active')){$('immersive').classList.remove('active')};page=p;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='view-'+p));document.querySelectorAll('.nav button').forEach(e=>e.classList.toggle('active',e.dataset.page===p));if(extra){settingsSection=extra}if(p==='settings')renderSettings();if(p==='wardrobe')renderWardrobe();if(p==='assistant')renderAssistant();window.scrollTo({top:0,behavior:'instant'})}
+function setPanel(which){if($('immersive').classList.contains('active')){$('immersive').classList.remove('active')}navigate('studio');panel=(panel===which?null:which);renderPanel()}
+function closePanel(){panel=null;renderPanel()}
+function renderPanel(){if(!$('studio-shell'))return;$('studio-wardrobe-panel').classList.toggle('open',panel==='wardrobe');$('studio-ai-panel').classList.toggle('open',panel==='ai');$('studio-shell').classList.toggle('panel-visible',panel!==null);$('dock-wardrobe').classList.toggle('active',panel==='wardrobe');$('dock-ai').classList.toggle('active',panel==='ai');if(panel==='wardrobe')renderQuickWardrobe();if(panel==='ai'){$('lite-persona').textContent=role;$('lite-context').textContent=selected?garments.find(g=>g.id===selected)?.name:'没有已选服装'}}
+function selectGarment(id){selected=id;renderSelected();toast(`已选中 ${garments.find(g=>g.id===id)?.name}。${previewSession?'当前仅演示换装请求，不会连接云端。':'未启动云端试衣。'}`)}
+function renderSelected(){let g=garments.find(g=>g.id===selected);$('studio-selected').textContent=g?`${escapeText(g.name)} · ${escapeText(g.category)}`:'尚未选择服装';$('panel-select-text').textContent=g?'已选：'+g.name:'未选择服装';$('ai-context').innerHTML=g?`<b>${escapeText(g.name)}</b><div class="small muted" style="margin-top:8px">${escapeText(g.category)} · ${escapeText(g.tags.join(' / '))}</div>`:'尚未选择服装';$('lite-context').textContent=g?g.name:'没有已选服装';$('outfit-color').setAttribute('fill',g?.tone||'#AAA095');renderQuickWardrobe();renderWardrobe()}
+function renderQuickWardrobe(){const filters=['全部','上装','外套','下装','连衣裙'];$('panel-filters').innerHTML=filters.map(f=>`<button class="pill ${f===filter?'active':''}" data-quickfilter="${f}">${f}</button>`).join('');const q=$('panel-search').value.trim();$('panel-garments').innerHTML=garments.filter(g=>(filter==='全部'||filter===g.category)&&(!q||g.name.includes(q)||g.tags.join('').includes(q))).map(g=>`<button class="mini-garment ${g.id===selected?'selected':''}" data-select="${g.id}"><div class="swatch">${svgGarment(g)}</div><b>${escapeText(g.name)}</b><small>${escapeText(g.category)}</small></button>`).join('')||'<div class="small muted">没有符合条件的单品</div>'}
+function renderWardrobe(){if(!$('wardrobe-grid'))return;let res=garments.filter(g=>(wardrobeFilter==='全部'||wardrobeFilter===g.category)&&(!($('wardrobe-search')?.value||'').trim()||g.name.includes($('wardrobe-search').value.trim())||g.tags.join('').includes($('wardrobe-search').value.trim())));const sort=$('wardrobe-sort').value;if(sort==='name')res.sort((a,b)=>a.name.localeCompare(b.name,'zh'));if(sort==='category')res.sort((a,b)=>a.category.localeCompare(b.category,'zh'));$('wardrobe-grid').innerHTML=res.map(g=>`<article class="wardrobe-card ${g.id===selected?'selected':''}"><button class="corner-action" aria-label="删除${escapeText(g.name)}" title="删除" data-delete="${g.id}">×</button><div class="large-swatch">${svgGarment(g)}</div><div class="card-data"><div class="caps muted">${escapeText(g.category)} / ${escapeText(g.tags.join(' · '))}</div><h3>${escapeText(g.name)}</h3><div class="small muted">${g.id===selected?'✓ 当前已选中':'尚未选中'}</div></div><div class="card-actions"><button class="btn tiny" data-select="${g.id}">选中</button><button class="btn dark tiny" data-to-studio="${g.id}">去试衣 ↗</button><button class="btn tiny" data-edit="${g.id}">编辑</button></div></article>`).join('')||'<div class="page-card" style="padding:30px">没有符合条件的衣服。</div>';$('suits-section').style.display=wardrobeSuits?'block':'none';$('wardrobe-suits-toggle').textContent=wardrobeSuits?'收起套装':'查看我的套装'}
+function renderAssistant(){const t=threads.find(t=>t.id===currentThread)||threads[0];role=t.role;$('ai-title').textContent=t.role;$('persona-select').value=t.role;$('thread-list').innerHTML=threads.map(th=>`<button class="thread ${th.id===currentThread?'active':''}" data-thread="${th.id}">◦ ${escapeText(th.name)}<div class="micro muted" style="margin-top:5px">${escapeText(th.role)}</div></button>`).join('');$('ai-messages').innerHTML=t.messages.map(m=>`<div class="chat-bubble ${m.who==='user'?'me':''}">${escapeText(m.text)}</div>`).join('');$('ai-messages').scrollTop=$('ai-messages').scrollHeight;renderSelectedContext()}
+function renderSelectedContext(){let g=garments.find(x=>x.id===selected);$('ai-context').innerHTML=g?`<b>${escapeText(g.name)}</b><div class="small muted" style="margin-top:8px">${escapeText(g.category)} · ${escapeText(g.tags.join(' / '))}</div>`:'尚未选择服装'}
+function escapeText(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/\n/g,'<br>')}
+function newChat(newRole=role){const t={id:Math.max(...threads.map(t=>t.id),0)+1,name:'新会话 '+(threads.length+1),role:newRole,messages:[{who:'assistant',text:`你好，我是 ${newRole}。这是一份交互预览，对话不会发送到云端。`}]};threads.unshift(t);currentThread=t.id;role=newRole;renderAssistant()}
+function sendChat(){const input=$('ai-input'),msg=input.value.trim();if(!msg)return;const t=threads.find(t=>t.id===currentThread);t.messages.push({who:'user',text:msg},{who:'assistant',text:'【设计演示】这里将由真实模型流式生成回答；发送、重试、停止、错误状态会在实现阶段按已确认规范接入。'});if(t.name.startsWith('新会话'))t.name=msg.slice(0,14);input.value='';renderAssistant();toast('设计演示：没有发送模型请求')}
+function renderSettings(){document.querySelectorAll('#settings-menu button').forEach(b=>b.classList.toggle('active',b.dataset.section===settingsSection));const e=$('settings-content');const titles={provider:['Realtime Engine','设置实时试衣引擎，未验证的供应商不能显示为“已就绪”。'],llm:['AI Model','配置真实文字造型顾问模型与对话状态。'],safety:['Privacy & Cost','上传权限和云端计费必须是清晰且可追溯的操作。'],appearance:['Interface Preferences','保留 Atelier 风格，调整布局体验而不是重新设计主题。']};const a=titles[settingsSection];let body='';if(settingsSection==='provider')body=`<div class="setting-row"><div><div class="field-label">主试衣服务商</div><div class="field-help">核心阶段建议 Decart 优先，Vidu 保留但不虚报可用。</div></div><select class="form-control field-input" id="settings-provider"><option>Decart · 待真实联调</option><option disabled>Vidu · 传输待完成</option></select></div><div class="setting-row"><div><div class="field-label">API 凭证</div><div class="field-help">真实产品仅向安全后端提交，不预填硬编码 Key，不回显。</div></div><input class="form-control field-input" type="password" autocomplete="off" placeholder="设计演示 · 不保存内容"/></div><div class="setting-row"><div><div class="field-label">连接诊断</div><div class="field-help">区分服务连通、鉴权、视频就绪和会话终止。</div></div><button class="btn" data-action="diagnose">查看状态演示</button></div>`;
+if(settingsSection==='llm')body=`<div class="setting-row"><div><div class="field-label">模型服务商</div><div class="field-help">先完成文字顾问 A，视觉顾问 B 后续增强。</div></div><select class="form-control field-input"><option>DeepSeek（示例）</option><option>OpenAI 兼容端点（示例）</option></select></div><div class="setting-row"><div><div class="field-label">API Key</div><div class="field-help">不显示真实密钥值，未配置时 AI 明确标记不可用。</div></div><input type="password" class="form-control field-input" placeholder="设计演示 · 不保存内容"/></div><div class="setting-row"><div><div class="field-label">模型名称 / Base URL</div><div class="field-help">由后端安全保存并校验，变更不应静默使用旧配置。</div></div><input class="form-control field-input" placeholder="model / endpoint（设计示意）"/></div>`;
+if(settingsSection==='safety')body=`<div class="setting-row"><div><div class="field-label">首次开始试衣前确认</div><div class="field-help">显示提供商、数据上传范围、估计费率与停止方式。</div></div><span class="small" style="color:#51846B">● 建议强制开启</span></div><div class="setting-row"><div><div class="field-label">会话硬性时间上限</div><div class="field-help">必须在可靠的服务端实施，不以浏览器定时器作为唯一保障。</div></div><span class="small muted">待开发验证</span></div><div class="setting-row"><div><div class="field-label">真正停止状态</div><div class="field-help">必须以云端会话清理结果为准；失败需持续提示。</div></div><button class="btn" data-action="diagnose">查看失败分支</button></div>`;
+if(settingsSection==='appearance')body=`<div class="setting-row"><div><div class="field-label">界面主题</div><div class="field-help">Atelier Luxury Cashmere · 当前项目视觉保留</div></div><span class="small">奶油白 / 深墨 / 香槟金</span></div><div class="setting-row"><div><div class="field-label">试衣镜显示比例</div><div class="field-help">默认完整人物优先，允许用户在“完整画面 / 铺满”之间切换。</div></div><select class="form-control field-input"><option>完整画面（建议）</option><option>铺满画面（可能裁切）</option></select></div><div class="setting-row"><div><div class="field-label">辅助面板</div><div class="field-help">默认收起，不同时永久挤占主镜面。</div></div><span class="small muted">按需打开</span></div>`;
+e.innerHTML=`<div class="caps muted">FITVISION / PREFERENCES</div><h2>${a[0]}</h2><p class="small muted" style="margin:0 0 6px;line-height:1.7">${a[1]}</p>${body}<div style="margin-top:25px;display:flex;justify-content:flex-end"><button class="btn dark" data-action="save-demo-settings">保存设置（演示）</button></div>`}
+function tryonAction(){if(previewSession){previewSession=false;renderPhase();toast('已退出设计模拟的试衣状态；没有任何真实会话被创建。');return}showModal('开始实时试衣',`<p>正式产品需要在这里完成明确授权。本设计稿不会开启摄像头、上传服装或调用云端。</p><div class="detail">服务商：Decart（拟定）<br>当前衣服：${selected?garments.find(g=>g.id===selected)?.name:'尚未选中，可先选择'}<br>上传内容：授权后才可发送摄像头流、选择的衣服图片<br>计费：开始真实会话才可能发生；本原型始终为 0<br>取消后：不会创建会话</div>`,[{text:'取消',variant:'',fn:()=>{}},{text:'演示进入运行态',variant:'dark',fn:()=>{previewSession=true;renderPhase();toast('模拟运行态：没有连接服务商')}}])}
+function renderPhase(){const txt=previewSession?'交互演示 · 模拟试衣中':'待机 · 未连接云端';$('studio-status').textContent=txt;$('studio-dot').className='statusdot '+(previewSession?'running':'');$('dock-tryon').textContent=previewSession?'■ 演示停止':'✧ 开始试衣';$('dock-tryon').classList.toggle('stop',previewSession);$('full-tryon').textContent=previewSession?'■ 演示停止':'✧ 开始试衣'}
+function openImmersive(){$('immersive').classList.add('active');$('full-figure').innerHTML=$('studio-figure').outerHTML;const f=$('full-figure').querySelector('#outfit-color');if(f){let g=garments.find(g=>g.id===selected);f.setAttribute('fill',g?.tone||'#AAA095')}closePanel()}
+function handleAction(action,el){switch(action){case'panel-wardrobe':setPanel('wardrobe');break;case'panel-ai':setPanel('ai');break;case'panel-close':closePanel();break;case'camera':cameraOn=!cameraOn;$('dock-camera').textContent=cameraOn?'◉ 相机已开启（演示）':'◉ 开启相机';toast('只切换摄像头按钮示意；没有请求摄像头权限。');break;case'tryon':tryonAction();break;case'mirror':mirrored=!mirrored;document.querySelectorAll('#studio-figure,#full-figure svg').forEach(e=>e.style.transform=mirrored?'':'scaleX(-1)');toast(mirrored?'镜像显示（示意）':'非镜像显示（示意）');break;case'snapshot':toast('截图需真实有效的视频帧。本设计稿没有画面，不能生成假的试衣截图。');break;case'immersive':openImmersive();break;case'immersive-exit':$('immersive').classList.remove('active');break;case'import':showModal('添加服装',`<p>设计预览中的上传弹窗。真实产品应先校验格式、尺寸与文件安全，再保存到本地衣橱。</p><input class="form-control" placeholder="服装名称（设计示意）"/><div style="margin-top:10px"><select class="form-control"><option>上装</option><option>外套</option><option>下装</option><option>连衣裙</option></select></div><div style="margin-top:10px;padding:20px;border:1px dashed #C5B8A3;border-radius:12px;color:#80776A">＋ 图片拖拽 / 选择上传区（仅设计预览）</div>`,[{text:'取消'},{text:'确认界面设计',variant:'dark',fn:()=>toast('已查看上传弹窗设计；未创建本地数据')}]);break;case'toggle-suits':wardrobeSuits=!wardrobeSuits;renderWardrobe();break;case'save-suit':toast('正式功能：选择多件衣服 → 输入套装名称 → 保存后展示在套装列表。');break;case'suit-demo':toast('示例套装：米白外套 + 烟灰西装裤（仅设计演示）。');break;case'new-chat':newChat(role);break;case'back-studio':navigate('studio');break;case'ai-visual':toast('视觉顾问 B 已规划为后续阶段，本轮不上传试衣截图。');break;case'send-chat':sendChat();break;case'lite-send':if(!$('lite-input').value.trim())return;toast('轻量顾问演示：实际会把问题关联到当前会话，不会发起真实模型请求。');$('lite-input').value='';break;case'diagnose':showModal('连接状态与失败分支',`<div class="detail">1. 未配置 → 禁用真实调用并提示设置<br>2. 连接中 → 展示进度，可主动取消<br>3. 已连接但无画面 → 不标记成功<br>4. 生成失败 → 保留上一件有效画面<br>5. 停止超时 → 告知用户仍可能计费，并持续重试终止与核验<br>6. 模型对话失败 → 保留输入并提供重试</div>`,[{text:'关闭',variant:'dark'}]);break;case'save-demo-settings':toast('设计演示：未保存密钥或配置，也没有请求服务商。');break;default:break}}
+/* event delegation: each visible control has a review action */
+document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button.dataset.page){navigate(button.dataset.page,button.dataset.gotoSection);return}if(button.dataset.action){handleAction(button.dataset.action,button);return}if(button.dataset.quickfilter){filter=button.dataset.quickfilter;renderQuickWardrobe();return}if(button.dataset.wardrobefilter){wardrobeFilter=button.dataset.wardrobefilter;renderWardrobe();return}if(button.dataset.select){selectGarment(+button.dataset.select);return}if(button.dataset.toStudio){selectGarment(+button.dataset.toStudio);navigate('studio');return}if(button.dataset.delete){const id=+button.dataset.delete,g=garments.find(x=>x.id===id);showModal('删除这件衣服？',`<p>「${g?.name}」将从衣橱移除。真实产品需二次确认并说明是否删除关联本地图片、套装引用。</p>`,[{text:'取消'},{text:'模拟删除',variant:'danger',fn:()=>{const idx=garments.findIndex(x=>x.id===id);if(idx>=0)garments.splice(idx,1);if(selected===id)selected=null;renderSelected();toast('设计演示：已从本页临时数据移除')}}]);return}if(button.dataset.edit){const g=garments.find(x=>x.id===+button.dataset.edit);showModal('编辑服装',`<p>修改单品名称、分类、标签以及图片的弹窗入口。</p><input class="form-control" value="${g?.name||''}" readonly/>`,[{text:'返回',variant:'dark'}]);return}if(button.dataset.thread){currentThread=+button.dataset.thread;renderAssistant();return}if(button.dataset.section){settingsSection=button.dataset.section;renderSettings();return}});
+$('panel-search').addEventListener('input',renderQuickWardrobe);$('wardrobe-search').addEventListener('input',renderWardrobe);$('wardrobe-sort').addEventListener('change',renderWardrobe);
+$('persona-select').addEventListener('change',e=>{const newRole=e.target.value;const old=threads.find(t=>t.id===currentThread).role;if(newRole===old)return;showModal('切换造型顾问',`<p>为避免不同角色的系统提示和上下文混杂，建议为 ${newRole} 创建新会话。原来 ${old} 的对话会保留在历史中。</p>`,[{text:'取消',fn:()=>{$('persona-select').value=old}},{text:'新建 '+newRole+' 会话',variant:'dark',fn:()=>newChat(newRole)}])});
+$('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});$('lite-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();handleAction('lite-send')}});
+$('modal-shade').addEventListener('click',e=>{if(e.target===$('modal-shade'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('modal-shade').classList.contains('show'))closeModal();else if($('immersive').classList.contains('active'))$('immersive').classList.remove('active');else closePanel()}});
+
+/* V3 UI design interactions. Entirely client-side demonstration, no network, camera or file operations. */
+const categories=[{key:'连衣裙',icon:'♕'},{key:'外套',icon:'♜'},{key:'上装',icon:'♧'},{key:'下装',icon:'♟'},{key:'袜子',icon:'♙'},{key:'鞋',icon:'♧'},{key:'饰品',icon:'✧'}];
+let closetFilter='全部',wardrobeFavOnly=false,closetFavOnly=false, selectedOutfitSlots={},savedLooks=[{id:'o1',name:'通勤极简',ids:[1,2],tags:['通勤','极简']},{id:'o2',name:'周末慢生活',ids:[4,6],tags:['日常']}];
+const favoriteIDs=new Set([1,3,4]);
+const characters=[{id:'nova',name:'穿搭伙伴',symbol:'衣',title:'穿搭建议',personality:'简洁、礼貌。',backstory:'',speech:'',relation:'私人造型顾问',nickname:'',story:''}];
+let activeCharacterId='nova',companionTab='chat', editingRoleId=null, activeDiaryId=null, diaryDraft=false;
+const memories={nova:[]};
+const diaries={nova:[]};
+const getChar=id=>characters.find(c=>c.id===id),getCurrentChar=()=>getChar(activeCharacterId)||characters[0];
+function showCompanionTab(tab){companionTab=tab;document.querySelectorAll('.companion-tab').forEach(b=>b.classList.toggle('active',b.dataset.companionTab===tab));['chat','roles','memory','diary'].forEach(k=>{const el=$(k==='chat'?'companion-chat':'companion-'+k);el.hidden=k!==tab;el.style.display=k===tab?'':'none'});if(tab==='roles')renderRoles();if(tab==='memory')renderMemory();if(tab==='diary')renderDiary();if(tab==='chat')renderAssistant()}
+function roleOptions(){return characters.map(c=>`<option value="${c.id}">${escapeText(c.name)} · ${escapeText(c.title)}</option>`).join('')}
+function renderRoles(){const x=$('role-cards');x.innerHTML=characters.map((c,i)=>`<article class="role-card"><div class="role-portrait" style="background:${['radial-gradient(circle at 50% 25%,#f7ece5,#d7b5a9)','#d1c6b5','radial-gradient(circle at 35% 20%,#e8dfce,#c0aca6)'][i%3]}">${escapeText(c.symbol)}</div><div class="caps muted">${c.id===activeCharacterId?'当前角色':'独立角色档案'}</div><h3>${escapeText(c.name)}</h3><p><b>${escapeText(c.title)}</b><br>${escapeText(c.personality)}</p><div class="controlset"><button class="btn tiny" data-role-select="${c.id}">使用角色</button><button class="btn tiny dark" data-role-edit="${c.id}">编辑设定</button></div></article>`).join('')}
+function showRoleEditor(id){editingRoleId=id;const c=id?getChar(id):{name:'',title:'',personality:'',backstory:'',speech:'',symbol:'✦'};const el=$('role-editor');el.hidden=false;el.innerHTML=`<div class="caps muted">${id?'EDIT CHARACTER':'CREATE CHARACTER'}</div><h3 class="serif" style="font-size:25px;font-weight:400">${id?'编辑':'创建'}角色设定</h3><div class="role-form"><label>角色名称<input id="role-name" class="form-control" maxlength="30" value="${escapeAttr(c.name)}" placeholder="角色名字"></label><label>角色定位<input id="role-title" class="form-control" maxlength="60" value="${escapeAttr(c.title)}" placeholder="例如：复古造型师"></label><label>性格描述<input id="role-personality" class="form-control" value="${escapeAttr(c.personality)}" placeholder="温柔、幽默…"></label><label>说话方式<input id="role-speech" class="form-control" value="${escapeAttr(c.speech)}" placeholder="她如何表达？"></label><label class="wide">背景故事<textarea id="role-backstory" class="form-control" rows="3" placeholder="背景、人设、关系基础">${escapeText(c.backstory)}</textarea></label></div><div class="form-actions"><button class="btn" data-action="role-cancel">取消</button><button class="btn dark" data-action="role-save">保存角色（演示）</button></div>`;el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function escapeAttr(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function saveRole(){const name=$('role-name')?.value.trim();if(!name){toast('请填写角色名称');return}const c=editingRoleId?getChar(editingRoleId):{id:'custom-'+Date.now(),symbol:name[0],relation:'朋友',nickname:'',story:''};Object.assign(c,{name,title:$('role-title').value.trim(),personality:$('role-personality').value.trim(),speech:$('role-speech').value.trim(),backstory:$('role-backstory').value.trim()});if(!editingRoleId){characters.push(c);memories[c.id]=[];diaries[c.id]=[]};$('role-editor').hidden=true;renderRoles();toast('角色已更新 · 仅保存在设计样机的临时状态')}
+function switchActiveCharacter(id){const c=getChar(id);if(!c)return;activeCharacterId=id;role=c.name;const matching=threads.find(t=>t.role===c.name);if(matching)currentThread=matching.id;else newChat(c.name);renderAssistant();renderRoles();renderMemory();renderDiary();toast('已切换 '+c.name+' · 独立人设与会话')}
+function renderMemory(){const c=getCurrentChar();$('memory-role').innerHTML=roleOptions();$('memory-role').value=c.id;$('relationship-type').value=['朋友','私人造型顾问','虚构搭档','家人式伙伴','自定义关系'].includes(c.relation)?c.relation:'自定义关系';$('relationship-nickname').value=c.nickname||'';$('relationship-story').value=c.story||'';$('memory-cards').innerHTML=(memories[c.id]||[]).map(m=>`<article class="memory-note"><strong>✦ ${escapeText(m.text)}</strong><p>由用户确认的独立角色记忆，仅用于当前角色。</p><div class="memo-bottom"><span>${escapeText(m.source)}</span><button class="btn tiny danger" data-memory-delete="${m.id}">删除</button></div></article>`).join('')||'<div class="small muted">这个角色还没有保存记忆。点击右上角手动添加。</div>'}
+function saveRelationship(){const c=getCurrentChar();c.relation=$('relationship-type').value;c.nickname=$('relationship-nickname').value.trim();c.story=$('relationship-story').value.trim();toast(c.name+' 的关系设定已临时保存（演示）')}
+function newMemoryModal(){showModal('为 '+getCurrentChar().name+' 添加记忆',`<p class="small muted">只添加你明确认可的事实。日记与临时聊天不会自动写入长期记忆。</p><textarea id="new-memory-text" class="form-control" rows="4" maxlength="500" placeholder="这位角色需要记住什么？"></textarea>`,[{text:'取消'},{text:'确认保存',variant:'dark',close:false,fn:()=>{const t=$('new-memory-text').value.trim();if(!t){toast('请填写记忆内容');return}memories[activeCharacterId].unshift({id:Date.now(),text:t,source:'本次用户确认 · 设计演示'});closeModal();renderMemory();toast('该角色的记忆已加入临时列表')}}])}
+function renderDiary(){const c=getCurrentChar();$('diary-role').innerHTML=roleOptions();$('diary-role').value=c.id;const filterDate=$('diary-date').value;const items=(diaries[c.id]||[]).filter(x=>!filterDate||x.date===filterDate);$('diary-list').innerHTML=items.map(d=>`<button class="diary-entry ${d.id===activeDiaryId?'active':''}" data-diary-select="${d.id}"><b>${escapeText(d.title)}</b><small>${d.date} · ${escapeText(c.name)}</small></button>`).join('')||'<div class="small muted" style="padding:14px">还没有这个日期的日记</div>';if(activeDiaryId&&!diaryDraft){const d=(diaries[c.id]||[]).find(x=>x.id===activeDiaryId);if(d){$('diary-title').value=d.title;$('diary-text').value=d.text;$('diary-state').textContent='已保存 · 可以编辑'}}}
+function startDiaryDraft(){diaryDraft=true;activeDiaryId=null;$('diary-date').value=new Date().toISOString().slice(0,10);$('diary-title').value='';$('diary-text').value='';$('diary-state').textContent='未保存草稿';renderDiary()}
+function saveDiary(){const title=$('diary-title').value.trim(),txt=$('diary-text').value.trim();if(!title||!txt){toast('标题和正文不能为空');return}const list=diaries[activeCharacterId];if(!diaryDraft&&activeDiaryId){let d=list.find(x=>x.id===activeDiaryId);if(d){d.title=title;d.text=txt}}else{activeDiaryId=Date.now();list.unshift({id:activeDiaryId,date:'2026-10-25',title,text:txt})}diaryDraft=false;$('diary-state').textContent='已保存（仅演示数据）';renderDiary();toast('已保存到当前角色的演示日记簿')}
+function deleteDiary(){if(!activeDiaryId){toast('请先选择要删除的日记');return}showModal('删除当前日记？',`<p>该操作只修改样机里的临时数据；正式应用必须二次确认。</p>`,[{text:'取消'},{text:'确认删除',variant:'danger',fn:()=>{const a=diaries[activeCharacterId],i=a.findIndex(x=>x.id===activeDiaryId);if(i>=0)a.splice(i,1);clearDiary();toast('演示日记已删除')}}])}
+function clearDiary(){activeDiaryId=null;diaryDraft=false;$('diary-title').value='';$('diary-text').value='';$('diary-state').textContent='未选择日记';renderDiary()}
+function renderQuickWardrobe(){const rail=$('closet-rail');rail.innerHTML=categories.map(c=>`<button class="${closetFilter===c.key?'active':''}" data-closet-cat="${c.key}" aria-label="${c.key}" title="${c.key}"><span class="rail-icon">${c.icon}</span><span>${c.key}</span></button>`).join('');$('closet-title').textContent=closetFilter==='全部'?'全部单品':closetFilter==='收藏'?'我的收藏':closetFilter==='套装'?'已保存套装':closetFilter+'单品';$('closet-fav-filter').classList.toggle('active',closetFavOnly);const q=$('panel-search').value.trim();let list=closetFilter==='套装'?savedLooks:garments.filter(g=>(closetFilter==='全部'||closetFilter==='收藏'||g.category===closetFilter)&&(!closetFavOnly&&closetFilter!=='收藏'||favoriteIDs.has(g.id))&&(!q||g.name.includes(q)||g.tags.join('').includes(q)));
+$('panel-garments').innerHTML=closetFilter==='套装'?list.map(o=>`<div class="closet-row"><div class="closet-art" style="font-size:25px">▤</div><div class="closet-meta"><b>${escapeText(o.name)}</b><small>${o.ids.length} 件服装 · ${escapeText(o.tags.join(' / '))}</small></div><div class="closet-actions"><button data-outfit-pick="${o.id}" title="选择这套搭配">↗</button></div></div>`).join(''):list.map(g=>`<div class="closet-row ${g.id===selected?'selected':''}"><button class="closet-art" data-select="${g.id}" aria-label="选择${escapeText(g.name)}">${svgGarment(g)}</button><button class="closet-meta" data-select="${g.id}" style="background:none;border:none;text-align:left;padding:0"><b>${escapeText(g.name)}</b><small>${escapeText(g.tags.join(' · '))}</small><small class="pickstate">${g.id===selected?'✓ 当前选中':g.category}</small></button><div class="closet-actions"><button class="${favoriteIDs.has(g.id)?'hearted':''}" data-favorite="${g.id}" aria-label="${favoriteIDs.has(g.id)?'取消收藏':'收藏'}${escapeText(g.name)}">${favoriteIDs.has(g.id)?'♥':'♡'}</button><button data-tag="${g.id}" title="编辑标签" aria-label="编辑${escapeText(g.name)}标签">⌗</button></div></div>`).join('');if(!list.length)$('panel-garments').innerHTML='<div class="small muted" style="padding:15px">没有匹配的服装</div>'}
+function changeClosetCategory(cat){closetFilter=cat;closetFavOnly=false;$('closet-fav-filter').classList.remove('active');renderQuickWardrobe()}
+function toggleFavorite(id){if(favoriteIDs.has(id))favoriteIDs.delete(id);else favoriteIDs.add(id);renderQuickWardrobe();renderWardrobe();toast(favoriteIDs.has(id)?'已加入收藏':'已取消收藏')}
+function editTags(id){const g=garments.find(x=>x.id===id);if(!g)return;showModal('编辑 · '+g.name+' 的标签',`<p class="small muted">用空格或逗号分隔，可自定义风格、季节、场合和颜色标签。</p><input class="form-control" id="edit-tags" value="${escapeAttr(g.tags.join(' '))}" maxlength="180"/>`,[{text:'取消'},{text:'保存标签',variant:'dark',fn:()=>{g.tags=$('edit-tags').value.split(/[\s,，]+/).map(s=>s.trim()).filter(Boolean).slice(0,12);renderQuickWardrobe();renderWardrobe();toast('已保存到本页临时数据')}}])}
+function selectOutfit(id){const o=savedLooks.find(o=>o.id===id);if(!o)return;for(const gid of o.ids){const g=garments.find(g=>g.id===gid);if(g)selectedOutfitSlots[g.category]=gid}selectGarment(o.ids[0]);toast('已选套装：'+o.name+'。真实多衣层生成能力须另行验收')}
+function renderWardrobe(){if(!$('wardrobe-grid'))return;let res=garments.filter(g=>(wardrobeFilter==='全部'||wardrobeFilter===g.category)&&(!wardrobeFavOnly||favoriteIDs.has(g.id))&&(!($('wardrobe-search')?.value||'').trim()||g.name.includes($('wardrobe-search').value.trim())||g.tags.join('').includes($('wardrobe-search').value.trim())));const sort=$('wardrobe-sort').value;if(sort==='name')res.sort((a,b)=>a.name.localeCompare(b.name,'zh'));if(sort==='category')res.sort((a,b)=>a.category.localeCompare(b.category,'zh'));$('wardrobe-grid').innerHTML=res.map(g=>`<article class="wardrobe-card ${g.id===selected?'selected':''}"><button class="heart-corner ${favoriteIDs.has(g.id)?'active':''}" data-favorite="${g.id}" title="收藏">${favoriteIDs.has(g.id)?'♥':'♡'}</button><button class="corner-action" aria-label="删除${escapeText(g.name)}" title="删除" data-delete="${g.id}">×</button><div class="large-swatch">${svgGarment(g)}</div><div class="card-data"><div class="caps muted">${escapeText(g.category)} / ${escapeText(g.tags.join(' · '))}</div><h3>${escapeText(g.name)}</h3><div class="small muted">${g.id===selected?'✓ 当前已选中':'尚未选中'}</div></div><div class="card-actions"><button class="btn tiny" data-select="${g.id}">选中</button><button class="btn dark tiny" data-to-studio="${g.id}">去试衣 ↗</button><button class="btn tiny" data-tag="${g.id}">标签</button><button class="btn tiny" data-edit="${g.id}">编辑</button></div></article>`).join('')||'<div class="page-card" style="padding:30px">没有符合条件的服装</div>';$('suits-section').style.display=wardrobeSuits?'block':'none';$('wardrobe-suits-toggle').textContent=wardrobeSuits?'收起套装':'查看套装';document.querySelector('[data-action="wardrobe-favorites"]').classList.toggle('active',wardrobeFavOnly);if(wardrobeSuits){$('suits-section').innerHTML=`<div class="caps muted">OUTFIT COLLECTION</div><h2 class="serif">My Outfits</h2><p class="small muted">套装保存的是组合配置；实际云端多件叠穿仍待服务商真实验证。</p><div class="controlset" style="margin-bottom:15px"><button class="btn" data-action="save-suit">＋ 保存当前搭配</button></div><div class="memory-cards">${savedLooks.map(o=>`<div class="memory-note"><strong>${escapeText(o.name)}</strong><p>${o.ids.map(id=>garments.find(g=>g.id===id)?.name).filter(Boolean).join(' + ')}</p><button class="btn tiny dark" data-outfit-pick="${o.id}">选择并前往试衣</button></div>`).join('')}</div>`}}
+function selectGarment(id){const g=garments.find(g=>g.id===id);if(!g)return;selected=id;selectedOutfitSlots[g.category]=id;renderSelected();toast(previewSession?`已请求切换 ${escapeText(g.name)}（仅模拟；真实云端状态未确认）`:`已选中 ${escapeText(g.name)}；未发起云端请求`)}
+function handleMoreAction(action){switch(action){case'closet-favs':closetFavOnly=!closetFavOnly;closetFilter='全部';renderQuickWardrobe();return true;case'closet-outfits':changeClosetCategory('套装');return true;case'closet-filter':showModal('更多筛选',`<p>正式实现包含标签、场合、季节、颜色以及收藏组合筛选。</p><div class="detail">本样机已演示分类、搜索、标签与收藏筛选。复杂交集筛选留到正式前端实现。</div>`,[{text:'了解',variant:'dark'}]);return true;case'wardrobe-favorites':wardrobeFavOnly=!wardrobeFavOnly;renderWardrobe();return true;case'manage-tags':showModal('标签管理',`<p>标签归属服装，支持添加、编辑、移除和筛选。演示请直接点击服装卡片上的「标签」。</p><div class="detail">推荐标签：季节 / 风格 / 场合 / 颜色 / 材质</div>`,[{text:'关闭',variant:'dark'}]);return true;case'role-new':showRoleEditor(null);return true;case'role-cancel':$('role-editor').hidden=true;return true;case'role-save':saveRole();return true;case'memory-new':newMemoryModal();return true;case'relationship-save':saveRelationship();return true;case'diary-draft':startDiaryDraft();return true;case'diary-save':saveDiary();return true;case'diary-delete':deleteDiary();return true;case'diary-reset':clearDiary();return true;case'save-suit':{const ids=[...new Set(Object.values(selectedOutfitSlots))];if(!ids.length){toast('请先从衣橱选择至少一件服装');return true}showModal('保存为套装',`<p>当前组合：${ids.map(id=>garments.find(g=>g.id===id)?.name).filter(Boolean).join(' + ')}</p><input id="suit-name" class="form-control" placeholder="套装名称" maxlength="45"/>`,[{text:'取消'},{text:'保存套装',variant:'dark',close:false,fn:()=>{const n=$('suit-name').value.trim();if(!n){toast('请输入套装名称');return}savedLooks.unshift({id:'outfit-'+Date.now(),name:n,ids,tags:['自定义']});closeModal();wardrobeSuits=true;renderWardrobe();toast('已保存组合 · 本页临时状态')}}]);return true}default:return false}}
+const previousHandleAction=handleAction;
+let demoReplyTimer=null,demoGeneration=null;
+function stopDemoReply(){if(!demoReplyTimer)return;clearInterval(demoReplyTimer);demoReplyTimer=null;demoGeneration=null;if($('chat-stop'))$('chat-stop').disabled=true;toast('已停止演示中的文字输出，已生成内容保留')}
+function startDemoReply(t){if(demoReplyTimer)stopDemoReply();const prev=t.messages[t.messages.length-1];const reply='【本地示例，不是 AI 回答】目前选择的是 '+(selected?garments.find(g=>g.id===selected)?.name:'尚未选择服装')+'。正式版将结合此角色的人设、你允许使用的衣橱标签和当前聊天历史生成建议。';prev.text='';renderAssistant();let offset=0;demoGeneration=t.id;$('chat-stop').disabled=false;const textNode=()=>document.querySelector('#ai-messages .chat-bubble:last-child');demoReplyTimer=setInterval(()=>{if(!t.messages.includes(prev)){stopDemoReply();return}offset=Math.min(offset+2,reply.length);prev.text=reply.slice(0,offset);if(currentThread===t.id && companionTab==='chat'){const node=textNode();if(node&&node.textContent!==prev.text)node.textContent=prev.text}if(offset>=reply.length){clearInterval(demoReplyTimer);demoReplyTimer=null;demoGeneration=null;$('chat-stop').disabled=true}},28)}
+sendChat=function(){const input=$('ai-input'),msg=input.value.trim();if(!msg)return;if(demoReplyTimer){toast('请先停止当前生成');return}const t=threads.find(t=>t.id===currentThread);t.messages.push({who:'user',text:msg},{who:'assistant',text:''});if(t.name.startsWith('新会话'))t.name=msg.slice(0,16);input.value='';startDemoReply(t)};
+function retryDemoReply(){if(demoReplyTimer){toast('请先停止当前生成');return}const t=threads.find(t=>t.id===currentThread);if(!t)return;const lastUser=[...t.messages].reverse().find(m=>m.who==='user');if(!lastUser){toast('还没有可重新生成的消息');return}if(t.messages[t.messages.length-1]?.who==='assistant')t.messages.pop();t.messages.push({who:'assistant',text:''});startDemoReply(t)}
+function quickChatSend(){const input=$('lite-input'),msg=input.value.trim();if(!msg)return;const t=threads.find(t=>t.id===currentThread);t.messages.push({who:'user',text:msg},{who:'assistant',text:'【本地示例】已记录到当前角色 '+t.role+' 的聊天会话。正式版在这里继续流式回复。'});input.value='';const lite=document.querySelector('#studio-ai-panel .chat-lite');const node=document.createElement('div');node.className='chat-bubble';node.textContent='【本地示例】你的提问已进入 '+t.role+' 的独立会话，可前往完整对话继续。';lite.insertBefore(node,lite.querySelector('.spacer'));toast('问题已同步到当前角色的演示对话记录')}
+handleAction=function(action,el){if(handleMoreAction(action))return;if(action==='chat-stop'){stopDemoReply();return}if(action==='chat-retry'){retryDemoReply();return}if(action==='lite-send'){quickChatSend();return}return previousHandleAction(action,el)};
+const previousRenderPanel=renderPanel;
+renderPanel=function(){previousRenderPanel();if(panel==='wardrobe')renderQuickWardrobe()};
+const oldNavigate=navigate;
+navigate=function(p,extra,skipGuard=false){oldNavigate(p,extra,skipGuard);if(page==='assistant'){showCompanionTab(companionTab)}};
+const oldRenderAssistant=renderAssistant;
+renderAssistant=function(){oldRenderAssistant();const t=threads.find(t=>t.id===currentThread);const sel=$('persona-select');sel.innerHTML=characters.map(c=>`<option value="${escapeAttr(c.name)}">${escapeText(c.name)}</option>`).join('');sel.value=t?.role||getCurrentChar().name;$('ai-title').textContent=t?.role||getCurrentChar().name};
+const oldNewChat=newChat;
+newChat=function(newRole=role){oldNewChat(newRole);const c=characters.find(c=>c.name===newRole);if(c)activeCharacterId=c.id};
+const oldSendChat=sendChat;
+sendChat=function(){oldSendChat();const t=threads.find(t=>t.id===currentThread);if(t){const c=characters.find(c=>c.name===t.role);if(c)activeCharacterId=c.id}};
+// This is a design surface: navigation, modal interactions and local demo state only.
+document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.dataset.companionTab){showCompanionTab(b.dataset.companionTab);return}if(b.dataset.closetCat){changeClosetCategory(b.dataset.closetCat);return}if(b.dataset.favorite){toggleFavorite(Number(b.dataset.favorite));return}if(b.dataset.tag){editTags(Number(b.dataset.tag));return}if(b.dataset.outfitPick){selectOutfit(b.dataset.outfitPick);navigate('studio');setPanel('wardrobe');return}if(b.dataset.roleSelect){switchActiveCharacter(b.dataset.roleSelect);showCompanionTab('chat');return}if(b.dataset.roleEdit){showRoleEditor(b.dataset.roleEdit);return}if(b.dataset.memoryDelete){const arr=memories[activeCharacterId];const idx=arr.findIndex(x=>x.id===Number(b.dataset.memoryDelete));if(idx>=0){arr.splice(idx,1);renderMemory();toast('记忆已从该角色的临时列表删除')}return}if(b.dataset.diarySelect){activeDiaryId=Number(b.dataset.diarySelect);diaryDraft=false;renderDiary();return}});
+$('memory-role').addEventListener('change',e=>{switchActiveCharacter(e.target.value);renderMemory()});
+$('diary-role').addEventListener('change',e=>{switchActiveCharacter(e.target.value);renderDiary()});
+
+
+// V4: isolated, purely simulated outfit/character UX. No network, file storage or camera calls.
+const V4_CATEGORIES=['连衣裙','外套','上装','下装','袜子','鞋','饰品'];
+function normalizedOutfit(){return V4_CATEGORIES.flatMap(cat=>{const v=selectedOutfitSlots[cat];return Array.isArray(v)?v.map(id=>({cat,id})):v?[{cat,id:v}]:[]}).filter(x=>garments.some(g=>g.id===x.id))}
+function updateLookChips(){const holder=$('look-chips');if(!holder)return;const look=normalizedOutfit();holder.innerHTML=look.length?look.map(({id,cat})=>{const g=garments.find(g=>g.id===id);return `<span class="look-chip">${escapeText(cat)} · ${escapeText(g.name)} <button data-slot-remove="${id}" aria-label="移除${escapeText(g.name)}">×</button></span>`}).join(''):'<span class="muted small">选择服装，搭配将按槽位组合</span>';$('studio-selected').textContent=look.length?look.map(({id})=>garments.find(g=>g.id===id)?.name).join(' + '):'尚未选择服装';$('panel-select-text').textContent=`当前搭配 ${look.length} 件`;
+const dominant=garments.find(g=>g.id===(selectedOutfitSlots['连衣裙']||selectedOutfitSlots['外套']||selectedOutfitSlots['上装']||selectedOutfitSlots['下装']));$('outfit-color').setAttribute('fill',dominant?.tone||'#AAA095');$('ai-context').innerHTML=look.length?look.map(({id})=>escapeText(garments.find(g=>g.id===id)?.name)).join('<br>'):'尚未选择服装';$('lite-context').textContent=look.length?look.map(({id})=>garments.find(g=>g.id===id)?.name).join(' + '):'没有已选服装'}
+selectGarment=function(id){const g=garments.find(g=>g.id===id);if(!g)return;
+if(g.category==='连衣裙'){delete selectedOutfitSlots['上装'];delete selectedOutfitSlots['下装']}if(g.category==='上装'||g.category==='下装'){delete selectedOutfitSlots['连衣裙']}
+if(g.category==='饰品'){const acc=Array.isArray(selectedOutfitSlots['饰品'])?selectedOutfitSlots['饰品']:[];selectedOutfitSlots['饰品']=acc.includes(id)?acc.filter(x=>x!==id):[...acc,id]}else{selectedOutfitSlots[g.category]=selectedOutfitSlots[g.category]===id?undefined:id;if(selectedOutfitSlots[g.category]===undefined)delete selectedOutfitSlots[g.category]}
+selected=id;updateLookChips();renderQuickWardrobe();renderWardrobe();toast('搭配更新：'+g.name+' · 未调用云端')}
+const oldSuitSelection=selectOutfit;
+selectOutfit=function(id){const o=savedLooks.find(x=>x.id===id);if(!o)return;for(const k in selectedOutfitSlots)delete selectedOutfitSlots[k];for(const gid of o.ids){const g=garments.find(g=>g.id===gid);if(g){if(g.category==='饰品'){selectedOutfitSlots['饰品']=(selectedOutfitSlots['饰品']||[]).concat(gid)}else selectedOutfitSlots[g.category]=gid}}selected=o.ids[0];updateLookChips();renderQuickWardrobe();renderWardrobe();toast('已选套装：'+o.name+' · 仅演示搭配状态')}
+function showOutfitPreview(){const look=normalizedOutfit();if(!look.length){toast('请先选择至少一件服装');setPanel('wardrobe');return}const text=look.map(({id,cat})=>{const g=garments.find(x=>x.id===id);return `<div class="outfit-row-preview"><span>${escapeText(cat)}</span><strong>${escapeText(g.name)}</strong></div>`}).join('');showModal('整套试穿 · 交互预览',`<p>这是你选择的搭配方案。正式版本将先合成单张参考图，再生成整套 Prompt，并在明确授权后发送给实时 VTON。</p><div class="outfit-preview-list">${text}</div><div class="detail">可行性：上装＋下装存在官方示例；外套叠穿、鞋袜、饰品需要实测。此操作<strong>不调用真实 API</strong>。</div>`,[{text:'继续选衣'},{text:'演示提交并预览',variant:'dark',fn:()=>{toast('仅完成前端模拟：参考图准备 → 发送预览 → 等待真实视频（未连接）')}}])}
+const oldMoreAction=handleMoreAction;
+handleMoreAction=function(a){if(a==='outfit-preview'){showOutfitPreview();return true}if(a==='clear-outfit'){for(const k in selectedOutfitSlots)delete selectedOutfitSlots[k];selected=null;updateLookChips();renderQuickWardrobe();renderWardrobe();toast('已清空待选搭配');return true}if(a==='save-suit'){const ids=normalizedOutfit().map(s=>s.id);if(!ids.length){toast('请先选中服装');return true}showModal('保存搭配为套装',`<p>${ids.map(id=>escapeText(garments.find(g=>g.id===id)?.name)).join(' + ')}</p><input id="suit-name" class="form-control" maxlength="40" placeholder="输入套装名称">`,[{text:'取消'},{text:'保存到演示套装',variant:'dark',close:false,fn:()=>{const n=$('suit-name').value.trim();if(!n){toast('请输入名称');return}savedLooks.unshift({id:'look-'+Date.now(),name:n,ids,tags:['自定义']});closeModal();toast('已保存到临时演示数据')}}]);return true}return oldMoreAction(a)};
+const v4OriginalShowTab=showCompanionTab;
+showCompanionTab=function(tab){v4OriginalShowTab(tab);const group=['roles','memory','diary'].includes(tab);$('character-secondary').hidden=!group;const prim=document.querySelectorAll('.companion-tabs .companion-tab');prim.forEach(b=>b.classList.toggle('active',b.dataset.companionTab===(group?'roles':'chat')));document.querySelectorAll('#character-secondary button').forEach(b=>b.classList.toggle('active',b.dataset.companionTab===tab));}
+// The demo intentionally has no permanent retry button, no visual-AI request, and no API access.
+updateLookChips();
+
+
+// V4.1 local-only visual reference composition. This is NOT AI generation or VTON.
+const prevHandleMoreActionV41=handleMoreAction;
+handleMoreAction=function(a){
+  if(a==='sample-outfit'){
+    for(const key of Object.keys(selectedOutfitSlots)) delete selectedOutfitSlots[key];
+    selectedOutfitSlots['上装']=4;
+    selectedOutfitSlots['下装']=2;
+    selected=4;
+    updateLookChips();renderQuickWardrobe();renderWardrobe();
+    showOutfitPreview();return true;
+  }
+  return prevHandleMoreActionV41(a);
+};
+const prevUpdateLookChipsV41=updateLookChips;
+updateLookChips=function(){
+  prevUpdateLookChipsV41();
+  const n=normalizedOutfit().length;
+  const counter=document.getElementById('combo-entry-count');
+  if(counter) counter.textContent=n?`已选 ${n} 件 · 仅上装＋下装可演示浏览器本地拼接，其余品类待验证`:'未选服装 · 可体验上装＋下装的组合参考图';
+};
+function outfitSvgImage(g){
+  return new Promise((resolve,reject)=>{
+    const svg=svgGarment(g).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    const blob=new Blob([svg],{type:'image/svg+xml'});
+    const url=URL.createObjectURL(blob);
+    const img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('示意服装图加载失败'))};
+    img.src=url;
+  });
+}
+async function drawReferenceComposite(){
+  const cid=document.getElementById('outfit-composite-canvas');
+  if(!cid) return;
+  const top=garments.find(g=>g.id===selectedOutfitSlots['上装']);
+  const bottom=garments.find(g=>g.id===selectedOutfitSlots['下装']);
+  if(!top||!bottom)return;
+  const ctx=cid.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cid.width,cid.height);
+  try{
+    const imgs=await Promise.all([outfitSvgImage(top),outfitSvgImage(bottom)]);
+    if(!cid.isConnected)return;
+    for(let i=0;i<2;i++){
+      const img=imgs[i];
+      const areaY=i*210;
+      const scale=Math.min(270/img.width,185/img.height);
+      const w=img.width*scale,h=img.height*scale;
+      ctx.drawImage(img,(cid.width-w)/2,areaY+(210-h)/2,w,h);
+    }
+  }catch(e){
+    ctx.fillStyle='#6b5745';ctx.font='15px sans-serif';ctx.fillText('本地图像预览失败',35,60);
+  }
+}
+showOutfitPreview=function(){
+  const look=normalizedOutfit();
+  if(!look.length){toast('先选择服装，或点击「试用示例搭配」');return}
+  const top=garments.find(g=>g.id===selectedOutfitSlots['上装']);
+  const bottom=garments.find(g=>g.id===selectedOutfitSlots['下装']);
+  const valid=!!top&&!!bottom;
+  const rows=look.map(({id,cat})=>{const g=garments.find(x=>x.id===id);return `<div class="outfit-row-preview"><span>${escapeText(cat)}</span><strong>${escapeText(g.name)}</strong></div>`}).join('');
+  const composite=valid?'<div><canvas id="outfit-composite-canvas" width="300" height="420" class="outfit-preview-canvas" role="img" aria-label="本地合成的上装和下装参考图"></canvas><div class="outfit-preview-caption">浏览器 Canvas 组合示意图 · 非 AI 生成 · 不代表最终真人换装</div></div>':'<div class="detail">当前没有同时选中「上装」与「下装」。请先在衣橱里选好这两类，或点击顶部「试用示例搭配」。</div>';
+  showModal('整套试穿 · 本地参考图体验',`<p>你可以在这里体验官方 Outfit Builder 的前置步骤：将两件衣服纵向拼成一张参考图。正式产品仍需生成描述词，并在单独获得授权后接入云端实时模型。</p><div class="outfit-preview-shell">${composite}<div><b>当前已选搭配</b><div class="outfit-preview-list">${rows}</div><div class="small muted">${valid?'可视化演示支持：上装＋下装。':'组合图尚无法生成。'} 外套、袜子、鞋和饰品此时只作为选衣记录，尚未合成进参考图。</div></div></div><div class="detail"><strong>安全提示：</strong>本页面不调用摄像头、视觉 LLM 或 Decart，不产生费用。真实换装必须在后端安全接入并经你授权后使用。</div>`,[{text:'继续选衣'},{text:'了解后端接入要求',variant:'dark',fn:()=>toast('下一阶段：短期令牌、安全会话、Prompt、SDK、真实输出与费用验收')}]);
+  if(valid)drawReferenceComposite();
+};
+
+renderSelected();renderPanel();renderAssistant();renderSettings();renderPhase();
+showCompanionTab("chat");
+
+/* V5 Design Review — no network, no webcam, no paid API. */
+const V5_CAT_ORDER=['连衣裙','外套','上装','下装','袜子','鞋','饰品'];
+let v5ClosetScreen='categories', v5CompanionScreen='chat', v5ProfileRole=null, v5ProfileTab='overview', v5EditBack=null;
+const v5Icon={'连衣裙':'♕','外套':'♜','上装':'♧','下装':'♟','袜子':'♙','鞋':'♧','饰品':'✧'};
+const closet=$('studio-wardrobe-panel');
+closet.querySelector('.panel-head>div').insertAdjacentHTML('afterbegin','<button class="closet-back" id="v5-closet-back" data-v5-closet-back hidden>← 分类</button>');
+closet.querySelector('.panel-tip').textContent='请选择服装类别，再浏览该类单品';
+const closetHome=document.createElement('div');closetHome.id='v5-closet-home';closetHome.className='closet-home';
+closet.querySelector('.panel-tip').insertAdjacentElement('afterend',closetHome);
+function v5RenderClosetHome(){
+ closetHome.innerHTML=V5_CAT_ORDER.map(cat=>`<button class="closet-category-option" data-v5-category="${cat}"><span class="category-symbol">${v5Icon[cat]}</span><b>${cat}</b><em>${garments.filter(g=>g.category===cat).length} 件</em><span class="category-arrow">›</span></button>`).join('')+`<div class="closet-root-meta"><button data-v5-category="收藏">♡ 我的收藏</button><button data-v5-category="套装">▤ 我的套装</button></div>`;
+}
+function v5ShowClosetHome(){v5ClosetScreen='categories';closet.classList.add('closet-root-mode');closetHome.hidden=false;$('v5-closet-back').hidden=true;closet.querySelector('.panel-head h3').textContent='衣橱分类';closet.querySelector('.panel-tip').textContent='选择类别后，再进入服装列表';v5RenderClosetHome()}
+function v5ShowClosetCategory(cat){v5ClosetScreen='items';closet.classList.remove('closet-root-mode');closetHome.hidden=true;$('v5-closet-back').hidden=false;closet.querySelector('.panel-head h3').textContent=cat;closet.querySelector('.panel-tip').textContent='点击服装加入待试穿搭配 · 不自动发起云端试衣';closetFilter=cat;closetFavOnly=(cat==='收藏');$('panel-search').value='';renderQuickWardrobe()}
+const v5PrevRenderPanel=renderPanel;renderPanel=function(){v5PrevRenderPanel();if(panel==='wardrobe'){if(v5ClosetScreen==='categories')v5ShowClosetHome();else closet.classList.remove('closet-root-mode')}};
+const v5PrevSetPanel=setPanel;setPanel=function(which){if(which==='wardrobe' && panel!=='wardrobe')v5ClosetScreen='categories';v5PrevSetPanel(which);if(panel==='wardrobe'){if(v5ClosetScreen==='categories')v5ShowClosetHome();else closet.classList.remove('closet-root-mode')}};
+const v5PrevChangeClosetCategory=changeClosetCategory;changeClosetCategory=function(cat){v5ShowClosetCategory(cat)};
+const v5PrevRenderWardrobe=renderWardrobe;renderWardrobe=function(){v5PrevRenderWardrobe();document.querySelectorAll('#wardrobe-grid .wardrobe-card').forEach(card=>{card.classList.remove('selected');card.querySelectorAll('button[data-select]').forEach(b=>b.remove());const status=card.querySelector('.card-data .small.muted');if(status)status.remove();});v5RenderClosetHome()};
+// Build the companion as a real workspace: no landing-page hero or top tabs.
+const assistantView=$('view-assistant');
+const v5CompanionShell=document.createElement('div');v5CompanionShell.className='companion-shell-v5';
+v5CompanionShell.innerHTML=`<aside class="companion-nav-v5"><div class="nav-caption">AI COMPANION</div><button class="active" data-v5-companion="chat">✧ <span>角色对话</span></button><button data-v5-companion="roles">♧ <span>角色工坊</span></button><div class="companion-note">角色人设、关系、记忆和日记在角色档案内管理。<br><br>所有内容为本地 UI 演示。</div></aside><div class="companion-body-v5" id="v5-companion-work"></div>`;
+assistantView.appendChild(v5CompanionShell);
+const v5Work=$('v5-companion-work');
+['companion-chat','companion-roles'].forEach(id=>v5Work.appendChild($(id)));
+const v5Profile=document.createElement('section');v5Profile.id='v5-role-profile';v5Profile.className='v5-detail-view';v5Profile.hidden=true;
+v5Profile.innerHTML=`<button class="v5-breadcrumb" data-v5-roles-back>← 返回角色工坊 / 全部角色</button><div class="v5-role-hero"><div class="v5-avatar" id="v5-profile-avatar">N</div><div><div class="caps muted">CHARACTER PROFILE</div><h2 id="v5-profile-name">穿搭伙伴</h2><p id="v5-profile-desc">独立角色档案</p></div><div class="right-actions"><button class="btn tiny" data-v5-use-role>作为聊天角色</button><button class="btn dark tiny" data-v5-edit-role>编辑人物设定 ↗</button></div></div><nav class="v5-role-nav" aria-label="角色内功能"><button data-v5-profile-tab="overview" class="active">人物档案</button><button data-v5-profile-tab="memory">关系与记忆</button><button data-v5-profile-tab="diary">角色日记</button><button data-v5-profile-tab="voice">语音与扩展 · 后续</button></nav><div class="v5-section-content" id="v5-profile-section"></div>`;
+v5Work.appendChild(v5Profile);
+const v5Edit=document.createElement('section');v5Edit.id='v5-role-edit-page';v5Edit.className='v5-detail-view';v5Edit.hidden=true;
+v5Edit.innerHTML=`<button class="v5-breadcrumb" data-v5-edit-back>← 返回角色档案</button><div class="caps muted">CHARACTER STUDIO / EDIT</div><h2 class="serif" id="v5-edit-heading" style="font-size:34px;font-weight:400;margin:11px 0">编辑角色设定</h2><p class="muted small">在独立编辑页面修改，保存后回到该角色档案；不会影响其他角色。</p><form id="v5-role-form"><div class="v5-edit-form"><label>角色名称<input class="form-control" id="role-name" maxlength="30" required></label><label>角色定位<input class="form-control" id="role-title" maxlength="60"></label><label>性格描述<input class="form-control" id="role-personality"></label><label>说话方式<input class="form-control" id="role-speech"></label><label class="full">角色背景与故事<textarea class="form-control" id="role-backstory" rows="6"></textarea></label></div><div class="v5-role-helper">角色聊天依附角色 ID，不因为更改显示名称而把原有记忆或日记转给其他角色。此页面只演示编辑状态，不写入磁盘。</div><div class="v5-edit-footer"><button class="btn" type="button" data-v5-edit-back>取消</button><button class="btn dark" type="submit">保存角色 · 演示</button></div></form>`;
+v5Work.appendChild(v5Edit);
+const v5Memory=$('companion-memory'),v5Diary=$('companion-diary');
+const v5MemoryParking=document.createElement('div');v5MemoryParking.hidden=true;v5MemoryParking.id='v5-hidden-sections';
+v5Work.appendChild(v5MemoryParking);v5MemoryParking.append(v5Memory,v5Diary);
+// Avoid an independent role selector in a page already scoped to one role.
+[v5Memory,v5Diary].forEach(el=>{const target=el.querySelector('#memory-role,#diary-role');if(target?.parentElement)target.parentElement.style.display='none'});
+function v5SetCompanionScreen(screen){v5CompanionScreen=screen;const onChat=screen==='chat',onRoles=screen==='roles';$('companion-chat').hidden=!onChat;$('companion-chat').style.display=onChat?'':'none';$('companion-roles').hidden=!onRoles;$('companion-roles').style.display=onRoles?'':'none';v5Profile.hidden=screen!=='profile';v5Edit.hidden=screen!=='edit';document.querySelectorAll('.companion-nav-v5 button[data-v5-companion]').forEach(b=>b.classList.toggle('active',b.dataset.v5Companion===(onChat?'chat':'roles')));if(onChat)renderAssistant();if(onRoles)renderRoles()}
+showCompanionTab=function(tab){if(tab==='chat')v5SetCompanionScreen('chat');else if(tab==='roles')v5SetCompanionScreen('roles');else if(tab==='memory'||tab==='diary'){v5OpenRoleProfile(activeCharacterId,tab)}else v5SetCompanionScreen('roles')};
+renderRoles=function(){const x=$('role-cards');x.innerHTML=characters.map((c,i)=>`<article class="role-card"><div class="role-portrait" style="background:${['linear-gradient(125deg,#F0DCD1,#D8B2AB)','linear-gradient(125deg,#D9D1C0,#BCB09C)','linear-gradient(125deg,#DCCDC8,#BDAEA9)'][i%3]}">${escapeText(c.symbol||c.name?.[0]||'✦')}</div><div class="caps muted">${c.id===activeCharacterId?'当前聊天角色':'独立角色档案'}</div><h3>${escapeText(c.name)}</h3><p><b>${escapeText(c.title||'自由角色')}</b><br>${escapeText(c.personality||'尚未填写性格描述')}</p><div class="controlset"><button class="btn tiny dark" data-v5-role-open="${escapeAttr(c.id)}">进入角色档案 ↗</button><button class="btn tiny" data-role-select="${escapeAttr(c.id)}">作为聊天角色</button></div></article>`).join('')};
+function v5OpenRoleProfile(id,section='overview'){if(!getChar(id))return;v5ProfileRole=id;activeCharacterId=id;activeDiaryId=null;diaryDraft=false;v5SetCompanionScreen('profile');v5SetProfileTab(section)}
+function v5SetProfileTab(tab){if(!v5ProfileRole)return;v5ProfileTab=tab;const c=getChar(v5ProfileRole);activeCharacterId=c.id;$('v5-profile-avatar').textContent=c.symbol||c.name.charAt(0);$('v5-profile-name').textContent=c.name;$('v5-profile-desc').textContent=c.title||'独立角色档案';document.querySelectorAll('[data-v5-profile-tab]').forEach(b=>b.classList.toggle('active',b.dataset.v5ProfileTab===tab));const target=$('v5-profile-section');if(v5Memory.parentElement===target)v5MemoryParking.append(v5Memory);if(v5Diary.parentElement===target)v5MemoryParking.append(v5Diary);target.innerHTML='';if(tab==='overview'){target.innerHTML=`<div class="v5-profile-grid"><div class="v5-profile-cell"><b>性格与相处方式</b><p>${escapeText(c.personality||'尚未设定')}</p></div><div class="v5-profile-cell"><b>说话习惯</b><p>${escapeText(c.speech||'尚未设定')}</p></div><div class="v5-profile-cell"><b>背景故事</b><p>${escapeText(c.backstory||'尚未设定')}</p></div><div class="v5-profile-cell"><b>你们的关系</b><p>${escapeText(c.relation||'未设定')} · 称呼：${escapeText(c.nickname||'暂无')}<br>${escapeText(c.story||'暂无共同设定')}</p></div><div class="v5-profile-cell"><b>已确认的记忆</b><p>${(memories[c.id]||[]).length} 条 · 仅属于 ${escapeText(c.name)}</p></div><div class="v5-profile-cell"><b>角色日记</b><p>${(diaries[c.id]||[]).length} 篇 · 按角色保存</p></div></div>`}else if(tab==='memory'){target.append(v5Memory);v5Memory.hidden=false;v5Memory.style.display='';renderMemory()}else if(tab==='diary'){target.append(v5Diary);v5Diary.hidden=false;v5Diary.style.display='';renderDiary();if(!activeDiaryId){$('diary-title').value='';$('diary-text').value='';$('diary-state').textContent='选择日记或生成草稿'}}else{target.innerHTML=`<div class="v5-profile-grid"><div class="v5-profile-cell"><b>角色专属声音 · 未来版本</b><p>后续可绑定 TTS 声线、语速及情绪风格；本演示不接语音接口。</p></div><div class="v5-profile-cell"><b>语音交流与控制 · 未来版本</b><p>语音聊天、语音换衣、MediaPipe 手势、MCP 工具权限与审批仍在后续开发规划中。</p></div></div>`}}
+function v5OpenEditor(id){v5EditBack=id||v5ProfileRole;editingRoleId=id;const c=id?getChar(id):{name:'',title:'',personality:'',speech:'',backstory:''};v5SetCompanionScreen('edit');$('v5-edit-heading').textContent=id?`编辑 ${c.name} 的人物设定`:'创建新角色';$('role-name').value=c.name||'';$('role-title').value=c.title||'';$('role-personality').value=c.personality||'';$('role-speech').value=c.speech||'';$('role-backstory').value=c.backstory||'';}
+function v5SaveEditedRole(){const name=$('role-name').value.trim();if(!name){toast('角色名称不能为空');return}let c=editingRoleId?getChar(editingRoleId):null;if(!c){c={id:'custom-'+Date.now(),symbol:name[0],relation:'朋友',nickname:'',story:''};characters.push(c);memories[c.id]=[];diaries[c.id]=[]}Object.assign(c,{name,title:$('role-title').value.trim(),personality:$('role-personality').value.trim(),speech:$('role-speech').value.trim(),backstory:$('role-backstory').value.trim()});activeCharacterId=c.id;v5OpenRoleProfile(c.id);toast('已保存人物设定（仅本网页临时状态）')}
+// Intercept former editor and our scoped navigation before the V4 delegated handler.
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;if(a.v5Category){e.stopImmediatePropagation();v5ShowClosetCategory(a.v5Category);return}if('v5ClosetBack' in a){e.stopImmediatePropagation();v5ShowClosetHome();return}if(a.v5Companion){e.stopImmediatePropagation();v5SetCompanionScreen(a.v5Companion);return}if(a.v5RoleOpen){e.stopImmediatePropagation();v5OpenRoleProfile(a.v5RoleOpen);return}if('v5RolesBack' in a){e.stopImmediatePropagation();v5SetCompanionScreen('roles');return}if(a.v5ProfileTab){e.stopImmediatePropagation();v5SetProfileTab(a.v5ProfileTab);return}if('v5EditRole' in a){e.stopImmediatePropagation();v5OpenEditor(v5ProfileRole);return}if('v5UseRole' in a){e.stopImmediatePropagation();switchActiveCharacter(v5ProfileRole);v5SetCompanionScreen('chat');return}if('v5EditBack' in a){e.stopImmediatePropagation();if(v5EditBack)v5OpenRoleProfile(v5EditBack);else v5SetCompanionScreen('roles');return}if(a.roleEdit){e.stopImmediatePropagation();v5OpenEditor(a.roleEdit);return}},true);
+$('v5-role-form').addEventListener('submit',e=>{e.preventDefault();v5SaveEditedRole()});
+const v5HandleMoreAction=handleMoreAction;handleMoreAction=function(a){if(a==='role-new'){v5OpenEditor(null);return true}if(a==='closet-favs'){v5ShowClosetCategory('收藏');return true}if(a==='closet-outfits'){v5ShowClosetCategory('套装');return true}return v5HandleMoreAction(a)};
+const v5OriginalNavigate=navigate;navigate=function(p,extra,guard){v5OriginalNavigate(p,extra,guard);if(p==='assistant')v5SetCompanionScreen(v5CompanionScreen)};
+const v5OriginalRenderPanel2=renderPanel;renderPanel=function(){v5OriginalRenderPanel2();if(panel==='wardrobe'&&v5ClosetScreen==='categories')v5ShowClosetHome()};
+// At rest the player only sees seven categories; the content appears only after an explicit choice.
+v5ShowClosetHome();renderWardrobe();v5SetCompanionScreen('chat');
+document.querySelector('.proto-pill').textContent='V5 纯前端体验 · 不连云端';
+
+</script>
+
+<!-- V6 review patch: game-style wardrobe & collapsible companion navigation.
+     Preview-only, all interactions in memory. No camera, network, or persistence. -->
+<style>
+/* V6 compact dressing-game closet: category → garments, collections are separate routes. */
+#studio-wardrobe-panel.panel { width:248px!important; max-width:248px!important; padding:14px 11px 12px!important; gap:9px!important; right:18px; overflow:hidden; }
+#studio-wardrobe-panel .panel-head h3{font-size:21px;line-height:1.15}
+#studio-wardrobe-panel .panel-head .caps{font-size:8px;letter-spacing:.19em}
+#studio-wardrobe-panel .panel-head .closex{font-size:20px}
+#studio-wardrobe-panel>.panel-tip,#studio-wardrobe-panel>.closet-home,
+#studio-wardrobe-panel>.game-closet,#studio-wardrobe-panel #v5-closet-back{display:none!important}
+#studio-wardrobe-panel{scrollbar-width:none}
+#studio-wardrobe-panel *{scrollbar-width:none}
+#studio-wardrobe-panel *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.v6-closet{min-height:0;flex:1;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.v6-closet-top{display:flex;gap:7px;align-items:center;flex:0 0 auto}
+.v6-closet-top[hidden]{display:none!important}
+.v6-closet-top button{background:transparent;border:0;padding:6px 3px;font-size:11px;color:#7E715F;font-weight:600}
+.v6-closet-top strong{font-size:11px;font-weight:700;color:#342C24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6-closet-body{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;padding:2px 2px 4px}
+.v6-closet-body::-webkit-scrollbar{display:none;width:0;height:0}
+.v6-closet-category{background:#FEFCF8;border:1px solid #E7DFD3;border-radius:12px;display:flex;align-items:center;gap:10px;min-height:49px;width:100%;padding:8px 9px;text-align:left;color:#302C27;transition:background .2s,border .2s}
+.v6-closet-category:hover{background:#F5EEE3;border-color:#C9B99E}
+.v6-cat-icon{width:31px;height:31px;border-radius:8px;background:#F1EBE2;display:grid;place-items:center;flex:0 0 auto;font-size:17px;color:#665748}
+.v6-cat-label{font-size:12px;font-weight:650;flex:1}
+.v6-cat-count{font-size:10px;color:#9D9181}
+.v6-chevron{font-size:18px;color:#9D9181}
+.v6-shortcuts{border-top:1px solid #E8DFD4;padding-top:10px;margin-top:7px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.v6-shortcuts button{border:1px solid #E1D5C5;border-radius:11px;background:#F6F0E6;padding:11px 5px;font-size:11px;color:#5A4836;font-weight:650;white-space:nowrap}
+.v6-shortcuts button:hover{background:#EBDFCF}
+.v6-only-items .v6-closet-body{gap:7px}
+.v6-item{width:100%;min-height:57px;display:flex;align-items:center;gap:8px;padding:6px 7px;border:1px solid #E9E1D6;border-radius:11px;background:#FFFEFB;text-align:left;color:#27221D;transition:.16s}
+.v6-item:hover{border-color:#C4AA81;background:#FCF7ED}
+.v6-item.active{border-color:#BE9F61;background:#FBF4E7}
+.v6-item-art{height:43px;width:42px;border-radius:8px;background:#F2ECE4;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
+.v6-item-art svg{width:33px;height:40px}
+.v6-item-content{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.v6-item-content strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6-item-content small{font-size:9px;color:#8D806E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6-item-check{font-size:13px;color:#A17E39}
+.v6-closet-empty{font-size:11px;line-height:1.8;color:#8C8172;padding:18px 8px;text-align:center}
+.v6-outfit-card{padding:11px 10px;display:flex;flex-direction:column;gap:9px;text-align:left;border:1px solid #E6DDD0;background:#FFFDFA;border-radius:13px;color:#2C2823}
+.v6-outfit-card:hover{border-color:#CAB089;background:#FCF7ED}
+.v6-outfit-card>strong{font-size:12px}
+.v6-outfit-card>small{font-size:10px;color:#8B7C68}
+.v6-outfit-thumbs{display:flex;gap:3px;max-height:46px}
+.v6-outfit-thumbs span{height:42px;width:42px;background:#F2EBE1;display:grid;place-items:center;border-radius:7px;overflow:hidden}
+.v6-outfit-thumbs svg{width:36px;height:38px}
+.v6-outfit-use{border:1px solid #262422;background:#262422;color:#fff;border-radius:999px;width:100%;font-size:11px;padding:11px;margin-top:8px}
+.v6-section-label{font-size:9px;letter-spacing:.1em;color:#968A79;margin-bottom:4px}
+.v6-closet-note{font-size:10px;color:#8D8174;line-height:1.7;padding:4px 2px}
+/* Left AI workspace navigation can collapse to a slim icon strip. */
+.companion-shell-v5{grid-template-columns:152px minmax(0,1fr)}
+.companion-shell-v5.v6-nav-collapsed{grid-template-columns:48px minmax(0,1fr)}
+.companion-nav-v5{position:relative}
+.companion-nav-v5 #v6-nav-toggle{width:100%;justify-content:center;padding:10px 6px;background:#FFFDF9;border:1px solid #E6DAC9;color:#65594C;font-size:15px;flex-shrink:0}
+.companion-shell-v5.v6-nav-collapsed .companion-nav-v5{padding:11px 4px;gap:10px;align-items:stretch}
+.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 .nav-caption,
+.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 .companion-note,
+.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 button[data-v5-companion] span{display:none}
+.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 button[data-v5-companion]{padding:12px 0;justify-content:center;font-size:16px;white-space:nowrap}
+/* Conversation history is independently collapsible. */
+#companion-chat.v6-threads-collapsed{grid-template-columns:minmax(0,1fr) 176px!important}
+#companion-chat.v6-threads-collapsed .ai-sidebar{display:none!important}
+#v6-threads-toggle{border:1px solid #E9E0D4;background:#F9F6F0;border-radius:8px;padding:8px 10px;margin-right:8px;font-size:11px;color:#685D51;white-space:nowrap}
+#companion-chat .ai-center header{justify-content:space-between}
+#companion-chat .ai-center header .v6-chat-heading{display:flex;align-items:center;gap:8px;min-width:0}
+/* Remove redundant chat page route action, keep global navigation. */
+#companion-chat [data-action="back-studio"],#companion-chat [data-page="studio"]{display:none!important}
+@media(max-width:1180px){#studio-wardrobe-panel.panel{width:248px!important;max-width:248px!important;left:auto!important;right:12px!important;top:12px;bottom:95px}}
+@media(max-width:820px){.companion-shell-v5.v6-nav-collapsed{display:flex;flex-direction:column}.companion-shell-v5.v6-nav-collapsed .companion-nav-v5{flex-direction:row;padding:6px}.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 button{width:auto;padding:10px 14px}.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 button[data-v5-companion] span{display:inline}.companion-shell-v5.v6-nav-collapsed .companion-nav-v5 .nav-caption{display:none}#companion-chat.v6-threads-collapsed{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:610px){#studio-wardrobe-panel.panel{width:min(250px,calc(100% - 16px))!important;max-width:none!important;right:8px!important;left:auto!important;top:8px;bottom:88px}#view-assistant .ai-context{display:none}#companion-chat.v6-threads-collapsed{grid-template-columns:1fr!important}}
+
+/* V6 review refinements: maintain the mirror's position and use a dedicated outfit-picker view on narrow windows. */
+.studio-shell.panel-visible .figure-stage{transform:none!important}
+#studio-wardrobe-panel.panel{scrollbar-width:none!important}
+#studio-wardrobe-panel.panel::-webkit-scrollbar{display:none!important;width:0!important}
+@media (max-width:1050px){
+ #studio-wardrobe-panel.panel.open{position:fixed!important;top:86px!important;bottom:0!important;right:0!important;left:0!important;width:100vw!important;max-width:100vw!important;border-radius:0!important;z-index:85!important;padding:16px max(18px,calc((100vw - 380px)/2))!important;box-shadow:none!important}
+ #studio-wardrobe-panel .v6-closet-body{overflow-y:auto;scrollbar-width:none}
+}
+@media (max-width:610px){
+ #studio-wardrobe-panel.panel.open{top:136px!important;bottom:0!important}
+}
+
+</style>
+<script>
+/* V6 game wardrobe: clean screens and real navigation depth. */
+(function(){
+  const v6Panel=document.getElementById('studio-wardrobe-panel');
+  const v6Body=document.createElement('section');
+  v6Body.id='v6-closet';
+  v6Body.className='v6-closet';
+  v6Body.innerHTML='<div class="v6-closet-top" id="v6-closet-top"></div><div class="v6-closet-body" id="v6-closet-body"></div>';
+  v6Panel.appendChild(v6Body);
+  let current={screen:'home', category:null, outfitId:null};
+  const ordering=['连衣裙','外套','上装','下装','袜子','鞋','饰品'];
+  const glyph={'连衣裙':'♕','外套':'♜','上装':'♧','下装':'♟','袜子':'♙','鞋':'♧','饰品':'✧'};
+  const backScreen=()=>{
+    if(current.screen==='items'){current={screen:'home'};return}
+    if(current.screen==='favItems'){current={screen:'favorites'};return}
+    if(current.screen==='favorites'||current.screen==='outfits'){current={screen:'home'};return}
+    if(current.screen==='outfitDetail'){current={screen:'outfits'};return}
+    current={screen:'home'};
+  };
+  const sectionTitle=()=>({home:'衣橱',items:current.category,favorites:'我的收藏',favItems:current.category,outfits:'我的套装',outfitDetail:savedLooks.find(o=>o.id===current.outfitId)?.name||'套装详情'})[current.screen];
+  const catHTML=(cat,count)=>`<button class="v6-closet-category" data-v6="category" data-category="${cat}"><span class="v6-cat-icon">${glyph[cat]}</span><span class="v6-cat-label">${cat}</span><span class="v6-cat-count">${count}</span><span class="v6-chevron">›</span></button>`;
+  const garmentHTML=g=>{
+    const chosen=Object.values(selectedOutfitSlots).flat().includes(g.id);
+    return `<button class="v6-item ${chosen?'active':''}" data-v6="garment" data-id="${g.id}" title="${escapeAttr(g.name)}"><span class="v6-item-art">${svgGarment(g)}</span><span class="v6-item-content"><strong>${escapeText(g.name)}</strong><small>${escapeText(g.category)}${chosen?' · 当前已选':''}</small></span><span class="v6-item-check">${chosen?'✓':''}</span></button>`;
+  };
+  const getGarments=(cat,fav)=>garments.filter(g=>g.category===cat&&(!fav||favoriteIDs.has(g.id)));
+  const render=()=>{
+    if(!v6Panel)return;
+    const top=document.getElementById('v6-closet-top'),body=document.getElementById('v6-closet-body');
+    const atRoot=current.screen==='home';
+    top.hidden=atRoot;top.innerHTML=atRoot?'':`<button data-v6="back" title="返回上一级">← 返回</button><strong>${sectionTitle()}</strong>`;
+    v6Panel.querySelector('.panel-head h3').textContent=atRoot?'衣橱':sectionTitle();
+    v6Body.classList.toggle('v6-only-items',current.screen==='items'||current.screen==='favItems');
+    if(atRoot){body.innerHTML='<div class="v6-section-label">服装分类 / SELECT CATEGORY</div>'+ordering.map(c=>catHTML(c,getGarments(c,false).length+' 件')).join('')+'<div class="v6-shortcuts"><button data-v6="favorites">♡ 我的收藏</button><button data-v6="outfits">▤ 我的套装</button></div>';}
+    else if(current.screen==='favorites'){body.innerHTML='<div class="v6-closet-note">选择分类，查看收藏的单品。</div>'+ordering.map(c=>catHTML(c,getGarments(c,true).length+' 件')).join('');}
+    else if(current.screen==='items'||current.screen==='favItems'){
+       const list=getGarments(current.category,current.screen==='favItems');
+       body.innerHTML=(list.length?list.map(garmentHTML).join(''):'<div class="v6-closet-empty">这个分类还没有服装</div>');
+    }
+    else if(current.screen==='outfits'){
+       body.innerHTML='<div class="v6-closet-note">点击套装查看其中的衣服。保存组合与试衣是两个独立操作。</div>'+(
+         savedLooks.map(o=>`<button class="v6-outfit-card" data-v6="outfit" data-id="${escapeAttr(o.id)}"><strong>${escapeText(o.name)}</strong><div class="v6-outfit-thumbs">${o.ids.slice(0,4).map(id=>{const g=garments.find(x=>x.id===id);return g?`<span>${svgGarment(g)}</span>`:''}).join('')}</div><small>${o.ids.length} 件服装　› 查看套装</small></button>`).join('')||'<div class="v6-closet-empty">暂时没有保存的套装</div>');
+    }else if(current.screen==='outfitDetail'){
+      const o=savedLooks.find(x=>x.id===current.outfitId);
+      const items=(o?.ids||[]).map(id=>garments.find(x=>x.id===id)).filter(Boolean);
+      body.innerHTML='<div class="v6-section-label">包含服装 / ITEMS</div>'+
+         (items.length?items.map(g=>`<div class="v6-item" style="cursor:default"><span class="v6-item-art">${svgGarment(g)}</span><span class="v6-item-content"><strong>${escapeText(g.name)}</strong><small>${escapeText(g.category)}</small></span></div>`).join(''):'<div class="v6-closet-empty">套装中没有可用衣服</div>')+
+         `<button class="v6-outfit-use" data-v6="useOutfit" data-id="${escapeAttr(o?.id||'')}" ${items.length?'':'disabled'}>使用这套搭配</button>`;
+    }
+    // No visible scrollbars: users can still wheel/trackpad-scroll item content.
+    body.scrollTop=0;
+  };
+  // Show a clean wardrobe root whenever user opens it from the dock.
+  const priorSetPanel=setPanel;
+  setPanel=function(name){if(name==='wardrobe'&&panel!=='wardrobe')current={screen:'home'};priorSetPanel(name);if(panel==='wardrobe')render()};
+  const priorRenderPanel=renderPanel;
+  renderPanel=function(){priorRenderPanel();if(panel==='wardrobe')render()};
+  // render after any assortment-affecting operations
+  const priorToggleFavorite=toggleFavorite;
+  toggleFavorite=function(id){priorToggleFavorite(id);if(panel==='wardrobe')render()};
+  const priorSelectGarment=selectGarment;
+  selectGarment=function(id){priorSelectGarment(id);if(panel==='wardrobe')render()};
+  const priorSelectOutfit=selectOutfit;
+  selectOutfit=function(id){priorSelectOutfit(id);if(panel==='wardrobe')render()};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-v6]');if(!b)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const a=b.dataset.v6;
+    if(a==='back')backScreen();
+    else if(a==='category'){current={screen:current.screen==='favorites'?'favItems':'items',category:b.dataset.category}}
+    else if(a==='favorites')current={screen:'favorites'};
+    else if(a==='outfits')current={screen:'outfits'};
+    else if(a==='outfit')current={screen:'outfitDetail',outfitId:b.dataset.id};
+    else if(a==='garment'){selectGarment(Number(b.dataset.id))}
+    else if(a==='useOutfit'){selectOutfit(b.dataset.id);toast('已应用搭配 · 未启动云端试衣')}
+    render();
+  },true);
+  window.V9Closet={render};
+  // Left navigation can collapse; conversation list can collapse independently.
+  const nav=document.querySelector('.companion-nav-v5'),shell=document.querySelector('.companion-shell-v5');
+  const navButton=document.createElement('button');
+  navButton.id='v6-nav-toggle';navButton.title='收起左侧导航';navButton.setAttribute('aria-label','收起左侧导航');navButton.textContent='‹';
+  nav.insertBefore(navButton,nav.firstChild);
+  const chat=document.getElementById('companion-chat'),chatHead=chat.querySelector('.ai-center header');
+  const threadBtn=document.createElement('button');threadBtn.id='v6-threads-toggle';threadBtn.textContent='☰ 会话';threadBtn.title='隐藏会话列表';
+  chatHead.insertBefore(threadBtn,chatHead.firstChild);
+  document.querySelectorAll('#companion-chat [data-action="back-studio"],#companion-chat [data-page="studio"]').forEach(b=>b.remove());
+  navButton.addEventListener('click',()=>{
+    const collapsed=shell.classList.toggle('v6-nav-collapsed');navButton.textContent=collapsed?'›':'‹';navButton.title=collapsed?'展开左侧导航':'收起左侧导航';navButton.setAttribute('aria-label',navButton.title);
+  });
+  threadBtn.addEventListener('click',()=>{
+    const collapsed=chat.classList.toggle('v6-threads-collapsed');threadBtn.textContent=collapsed?'☷ 会话':'☰ 会话';threadBtn.title=collapsed?'展开会话列表':'隐藏会话列表';
+  });
+  document.querySelector('.proto-pill').textContent='V6 换装界面评审 · 本地演示';
+  render();
+})();
+</script>
+
+<style>
+/* V7: extend V6 without reworking the approved Atelier visual style */
+@media (min-width: 821px) {
+  #view-studio .page-heading {margin-bottom:5px!important;padding-top:6px!important;padding-bottom:6px!important}
+  #view-studio .outfit-intro-bar, #view-studio .look-intro-bar {margin-bottom:7px!important}
+  #studio-shell{min-height:560px!important;height:calc(100dvh - 220px)!important;max-height:none!important}
+  #studio-shell .dock{bottom:16px!important;max-width:calc(100% - 32px);box-sizing:border-box}
+  #studio-shell .figure-stage svg{max-height:calc(100% - 90px)!important}
+}
+#view-studio .stage-caption{display:none!important}
+#view-assistant .companion-shell-v5{height:calc(100dvh - 92px)!important;min-height:570px}
+#view-assistant .ai-layout{border-radius:16px!important}
+#view-assistant .ai-compose{padding:10px 16px!important}
+#view-assistant .ai-compose textarea{min-height:46px!important;max-height:105px}
+#v7-context-toggle{padding:7px 10px!important;white-space:nowrap;font-size:11px}
+#companion-chat.v7-context-hidden{grid-template-columns:182px minmax(0,1fr)!important}
+#companion-chat.v7-context-hidden .ai-context{display:none!important}
+#companion-chat.v7-context-hidden.v6-threads-collapsed{grid-template-columns:minmax(0,1fr)!important}
+#view-wardrobe.wardrobe-show-suits .page-heading,
+#view-wardrobe.wardrobe-show-suits .wardrobe-controls,
+#view-wardrobe.wardrobe-show-suits #wardrobe-grid,
+#view-wardrobe.wardrobe-show-suits #suits-section{display:none!important}
+#view-wardrobe:not(.wardrobe-show-suits) #v7-wardrobe-suits-panel{display:none!important}
+#v7-wardrobe-suits-panel{padding:24px;margin:18px 0 28px;min-height:370px}
+.v7-suit-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:19px;border-bottom:1px solid #e6dfd5}
+.v7-suit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:22px 0}
+.v7-suit-card{background:#fdfaf5;border:1px solid #e4d9c9;border-radius:17px;padding:16px;text-align:left;cursor:pointer;color:#302c28;min-height:180px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.v7-suit-card:hover{border-color:#b8955a;transform:translateY(-2px)}
+.v7-suit-images{display:flex;gap:4px;background:#f0e9df;min-height:86px;align-items:center;justify-content:center;border-radius:10px;overflow:hidden}
+.v7-suit-images span{width:53px;height:76px;display:flex;align-items:center;justify-content:center}
+.v7-suit-images svg{max-width:100%;max-height:100%}
+.v7-suit-card strong{font:500 19px Georgia,serif}
+.v7-suit-card small{color:#857969;font-size:11px}
+.v7-suit-detail{max-width:820px;margin:22px auto}
+.v7-suit-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:24px 0}
+.v7-suit-piece{background:#faf7f1;border:1px solid #e8decf;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.v7-suit-piece svg{width:100%;height:113px}
+.v7-suit-piece strong{font-size:12px}
+.v7-suit-empty{border:1px dashed #d7c9b5;border-radius:16px;padding:28px;text-align:center;color:#8f806b;margin:24px 0}
+.v7-suit-form{max-width:580px;margin:26px auto;display:grid;gap:15px}
+.v7-suit-form label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600}
+.v7-suit-fine{font-size:11px;color:#7d7163;line-height:1.6}
+@media(max-width:820px){#view-assistant .companion-shell-v5{height:calc(100dvh - 85px)!important;min-height:520px}#v7-wardrobe-suits-panel{padding:15px;min-height:340px}.v7-suit-grid{grid-template-columns:1fr 1fr;gap:9px}.v7-suit-card{padding:10px;min-height:155px}}
+@media(max-width:480px){.v7-suit-grid{grid-template-columns:1fr}.v7-suit-top h2{font-size:25px!important}#companion-chat .ai-center header{flex-wrap:wrap}#v7-context-toggle{font-size:10px}}
+</style>
+<script>
+(function(){
+ const pill=document.querySelector('.proto-pill');if(pill)pill.textContent='V7 设计评审 · 纯本地';
+ // Chat: contextual metadata is optional. It never blocks chat or controls video.
+ const chat=document.getElementById('companion-chat');
+ const chatHeader=chat?.querySelector('.ai-center header .controlset');
+ if(chatHeader && !document.getElementById('v7-context-toggle')){
+  const toggle=document.createElement('button');
+  toggle.id='v7-context-toggle';toggle.className='btn tiny';toggle.type='button';toggle.textContent='显示穿搭信息';
+  toggle.setAttribute('aria-pressed','false');
+  chat.classList.add('v7-context-hidden');
+  toggle.addEventListener('click',()=>{
+   const hidden=chat.classList.toggle('v7-context-hidden');
+   toggle.textContent=hidden?'显示穿搭信息':'隐藏穿搭信息';
+   toggle.setAttribute('aria-pressed',hidden?'false':'true');
+  });
+  chatHeader.insertBefore(toggle,chatHeader.firstChild);
+ }
+ // Separate full-page wardrobe suite management. V6 right-side quick wardrobe is unchanged.
+ const wardrobe=document.getElementById('view-wardrobe');
+ const oldSuits=document.getElementById('suits-section');
+ if(oldSuits)oldSuits.setAttribute('aria-hidden','true');
+ const newSuit=document.createElement('section');newSuit.id='v7-wardrobe-suits-panel';newSuit.className='page-card';
+ wardrobe.appendChild(newSuit);
+ let suiteScreen='list',suiteSelected=null;
+ const safe=(s)=>escapeText(String(s??''));
+ const actions=`<button class="btn" data-v7-suit="back">← 返回套装</button>`;
+ const pieces=(o)=>o.ids.map(id=>garments.find(g=>g.id===id)).filter(Boolean);
+ const drawSuits=()=>{
+  if(!wardrobe.classList.contains('wardrobe-show-suits'))return;
+  const selectedLook=savedLooks.find(o=>o.id===suiteSelected);
+  if(suiteScreen==='list'){
+    newSuit.innerHTML=`<div class="v7-suit-top"><div><div class="caps muted">OUTFIT COLLECTION</div><h2 class="serif" style="font-size:32px;font-weight:400;margin:7px 0">我的套装</h2><div class="v7-suit-fine">套装是一组保存的搭配，不会自动启动收费试衣。</div></div><div class="controlset"><button class="btn" data-v7-suit="close">← 返回衣橱</button><button class="btn dark" data-v7-suit="create">＋ 保存当前搭配</button></div></div><div class="v7-suit-grid">${savedLooks.map(o=>`<button class="v7-suit-card" data-v7-suit="detail" data-id="${escapeAttr(o.id)}"><div class="v7-suit-images">${pieces(o).slice(0,3).map(g=>`<span>${svgGarment(g)}</span>`).join('')}</div><strong>${safe(o.name)}</strong><small>${pieces(o).length} 件单品　→ 查看套装</small></button>`).join('')}</div>${savedLooks.length?'':'<div class="v7-suit-empty">没有已保存套装，可先在换装工作台组合服装。</div>'}`;
+  }else if(suiteScreen==='detail'){
+    if(!selectedLook){suiteScreen='list';drawSuits();return;}
+    const p=pieces(selectedLook);
+    newSuit.innerHTML=`<div class="v7-suit-top"><div><div class="caps muted">OUTFIT DETAILS</div><h2 class="serif" style="font-size:31px;font-weight:400;margin:8px 0">${safe(selectedLook.name)}</h2><div class="v7-suit-fine">仅展示组成和选择状态；真实多件试衣需后端单独验证。</div></div>${actions}</div><div class="v7-suit-items">${p.map(g=>`<div class="v7-suit-piece">${svgGarment(g)}<strong>${safe(g.name)}</strong><small>${safe(g.category)}</small></div>`).join('')}</div><div class="controlset" style="justify-content:flex-end"><button class="btn dark" data-v7-suit="use" data-id="${escapeAttr(selectedLook.id)}">使用该搭配（仅选中）</button></div>`;
+  }else{
+    const selectedIds=[...new Set(Object.values(selectedOutfitSlots).flat().filter(x=>x!==null&&x!==undefined))];
+    const chosen=selectedIds.map(id=>garments.find(g=>g.id==id)).filter(Boolean);
+    newSuit.innerHTML=`<div class="v7-suit-top"><div><div class="caps muted">NEW OUTFIT</div><h2 class="serif" style="font-size:31px;font-weight:400;margin:8px 0">保存当前搭配</h2></div>${actions}</div><form class="v7-suit-form" id="v7-suit-create-form"><label>套装名称<input class="form-control" id="v7-suit-name" maxlength="48" required placeholder="例如：周末海边" autocomplete="off"></label><div class="v7-suit-fine">当前 ${chosen.length} 件：${chosen.map(g=>safe(g.name)).join('、')||'未选择任何衣服'}。可返回试衣工作台挑选，保存操作不会产生费用。</div><div class="controlset" style="justify-content:flex-end"><button class="btn" type="button" data-v7-suit="back">取消</button><button class="btn dark" type="submit" ${chosen.length?'':'disabled'}>保存本地演示套装</button></div></form>`;
+  }
+ };
+ function openSuits(screen='list'){suiteScreen=screen;wardrobe.classList.add('wardrobe-show-suits');const b=document.getElementById('wardrobe-suits-toggle');if(b)b.textContent='返回服装';drawSuits();window.scrollTo({top:0,behavior:'instant'});}
+ function closeSuits(){wardrobe.classList.remove('wardrobe-show-suits');const b=document.getElementById('wardrobe-suits-toggle');if(b)b.textContent='查看套装';suiteScreen='list';}
+ document.addEventListener('click',e=>{
+  const v7=e.target.closest('[data-v7-suit]');
+  if(v7){e.preventDefault();e.stopImmediatePropagation();let a=v7.dataset.v7Suit;
+   if(a==='close'){closeSuits();return;}
+   if(a==='back')suiteScreen='list';
+   if(a==='create')suiteScreen='create';
+   if(a==='detail'){suiteSelected=v7.dataset.id;suiteScreen='detail'}
+   if(a==='use'){selectOutfit(v7.dataset.id);toast('套装已选中（本地演示），未连接云端')}
+   drawSuits();return;
+  }
+  const btn=e.target.closest('button[data-action]');if(!btn)return;
+  const a=btn.dataset.action;
+  if(a==='toggle-suits'){e.preventDefault();e.stopImmediatePropagation();wardrobe.classList.contains('wardrobe-show-suits')?closeSuits():openSuits();return;}
+  if(a==='save-suit'){e.preventDefault();e.stopImmediatePropagation();navigate('wardrobe');openSuits('create');return;}
+  if(a==='suit-demo'){e.preventDefault();e.stopImmediatePropagation();openSuits();return;}
+ },true);
+ document.addEventListener('submit',e=>{
+  if(e.target?.id!=='v7-suit-create-form')return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const name=document.getElementById('v7-suit-name')?.value?.trim();
+  const ids=[...new Set(Object.values(selectedOutfitSlots).flat().filter(x=>x!==null&&x!==undefined))].filter(id=>garments.some(g=>g.id==id));
+  if(!name||ids.length===0){toast('请先选择衣服并填写套装名称');return}
+  const id='v7-'+Date.now();savedLooks.push({id,name,ids});suiteSelected=id;suiteScreen='detail';drawSuits();toast('演示套装已保存；刷新网页会清除');
+ },true);
+ // An older hidden bottom section should never compete with the dedicated suite page.
+ const oldRenderWardrobe=renderWardrobe;
+ renderWardrobe=function(){oldRenderWardrobe();if(wardrobe.classList.contains('wardrobe-show-suits'))drawSuits()};
+ const oldNavigate=navigate;
+ navigate=function(page,...args){oldNavigate(page,...args);if(page!=='wardrobe')closeSuits()};
+ // Never accept secrets in prototype form fields.
+ const oldRenderSettings=renderSettings;
+ renderSettings=function(){oldRenderSettings();const p=document.querySelector('#settings-content input[type="password"]');if(p){p.disabled=true;p.placeholder='仅演示配置结构，请勿输入真实密钥';p.value=''}};
+ if(document.getElementById('view-settings').classList.contains('active'))renderSettings();
+})();
+</script>
+<style>
+
+/* V8 · Review: functional tags, dedicated outfit editor, per-character SOUL/MEMORY */
+#view-wardrobe.v8-subscreen > .page-heading,
+#view-wardrobe.v8-subscreen > .wardrobe-controls,
+#view-wardrobe.v8-subscreen > #wardrobe-grid,
+#view-wardrobe.v8-subscreen > #suits-section,
+#view-wardrobe.v8-subscreen > #v7-wardrobe-suits-panel {display:none!important}
+#v8-workspace{padding:24px 26px 30px;max-width:1330px;margin:16px auto 28px;min-height:540px}
+#v8-workspace[hidden]{display:none!important}
+.v8-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:21px;border-bottom:1px solid var(--stroke);flex-wrap:wrap}
+.v8-head h2{font:normal clamp(25px,3vw,35px) Georgia,serif;margin:5px 0}
+.v8-head small,.v8-help{color:#796e60;font-size:12px;line-height:1.7}
+.v8-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.v8-columns{display:grid;grid-template-columns:minmax(225px,300px) minmax(0,1fr);gap:22px;padding-top:23px}
+.v8-box{border:1px solid #e6ded2;border-radius:18px;background:#fffcf8;padding:18px}
+.v8-box h3{font:normal 23px Georgia,serif;margin:3px 0 14px}
+.v8-chip{display:inline-flex;align-items:center;gap:7px;border-radius:100px;border:1px solid #e4d9ca;background:#fff;padding:9px 13px;margin:4px;font-size:13px;min-height:38px}
+button.v8-chip.active{background:#242121;color:#fff}
+.v8-chip b{font-size:10px;color:#94836b}
+.v8-list{display:flex;flex-direction:column;gap:10px}
+.v8-line{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e7ded2;border-radius:14px;padding:12px;min-width:0}
+.v8-line .v8-grow{flex:1;min-width:0}
+.v8-line strong{display:block;margin-bottom:5px;font-size:14px}
+.v8-line small{color:#7b7167;font-size:11px;line-height:1.5}
+.v8-line svg{height:68px;width:52px;flex-shrink:0}
+.v8-mini{border-radius:10px;border:1px solid #e3d8c9;background:#fff;padding:8px 12px;font-size:12px}
+.v8-mini.primary{background:#18181b;color:white;border-color:#18181b}
+.v8-mini.danger{color:#9e3c32;border-color:#efc9c4}
+.v8-mini:disabled{opacity:.4}
+.v8-field{display:flex;flex-direction:column;gap:7px;color:#62574d;font-size:12px;font-weight:600}
+.v8-field input,.v8-field select,.v8-field textarea{border:1px solid #e3d9cb;border-radius:11px;background:#fff;padding:12px;color:#18181b;font:inherit;width:100%;min-height:44px}
+.v8-field textarea{min-height:110px;resize:vertical}
+.v8-suit-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:13px}
+.v8-pick{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #e9ddcf;border-radius:13px;padding:8px;min-height:80px}
+.v8-pick.chosen{border-color:#b28c50;background:#f5ede0}
+.v8-pick svg{height:61px;width:44px;flex-shrink:0}
+.v8-pick span{font-size:12px;line-height:1.4}
+.v8-suit-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px;margin:22px 0}
+.v8-suit-card{display:flex;flex-direction:column;gap:12px;background:#fffcf7;border:1px solid #e4d9ca;border-radius:18px;padding:15px;text-align:left;min-height:175px}
+.v8-suit-card strong{font:normal 20px Georgia,serif}
+.v8-suit-art{display:flex;gap:3px;justify-content:center;align-items:center;background:#eee7dc;border-radius:12px;height:100px}
+.v8-suit-art svg{width:50px;height:83px}
+.v8-selected{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.v8-selected button{border:1px solid #d9c7ad;background:#f5eee1;border-radius:100px;padding:8px 11px;font-size:12px}
+.v8-soul-layout{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:18px;margin-top:19px}
+.v8-file{border:1px solid #e5dace;border-radius:15px;background:#fff;padding:15px;display:flex;flex-direction:column;gap:9px}
+.v8-file.active{border-color:#aa8754;background:#faf5ed}
+.v8-file strong{font:normal 18px Georgia,serif}
+.v8-editor{width:100%;min-height:320px;border-radius:13px;border:1px solid #ded4c9;padding:16px;resize:vertical;background:#fff;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.7;max-width:100%}
+.v8-editor-footer{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
+.v8-memo-help{font-size:12px;color:#7f756c;margin-top:9px;line-height:1.8}
+.v8-switch{display:inline-flex;align-items:center;gap:8px;font-size:12px}
+.v8-memo-flag{border-radius:100px;padding:5px 10px;background:#f1e7d5;font-size:10px;color:#886a3e}
+@media(max-width:750px){#v8-workspace{padding:16px 13px;min-height:450px}.v8-columns,.v8-soul-layout{grid-template-columns:1fr}.v8-suit-picks{grid-template-columns:repeat(2,minmax(0,1fr))}.v8-line{flex-wrap:wrap}.v8-head{align-items:flex-start}}
+@media(max-width:420px){.v8-suit-picks{grid-template-columns:1fr}.v8-row .btn{padding:8px 10px;font-size:11px}}
+
+</style>
+<script>
+
+(function(){
+  'use strict';
+  const pill=document.querySelector('.proto-pill'); if(pill)pill.textContent='V9 设计评审 · 纯本地';
+  const wardrobe=document.getElementById('view-wardrobe');
+  const work=document.createElement('section');work.id='v8-workspace';work.className='page-card';work.hidden=true;wardrobe.appendChild(work);
+  const cateOrder=['连衣裙','外套','上装','下装','袜子','鞋','饰品'];
+  const tagCats=['全部','季节','风格','场合','颜色','材质','自定义'];
+  const inferCat=t=>/春季|夏季|秋季|冬季/.test(t)?'季节':/通勤|晚宴|日常|约会|正装/.test(t)?'场合':/白|黑|蓝|红|绿|灰/.test(t)?'颜色':/羊绒|皮革|牛仔|针织/.test(t)?'材质':'风格';
+  let tagDefs=[...new Set(garments.flatMap(g=>g.tags))].map((name,i)=>({id:'tag-'+i,name,group:inferCat(name)}));
+  let state={screen:'',category:'全部',tagId:null,suitId:null,draft:null,tagEditing:null,garmentId:null};
+  const esc=(s)=>escapeText(String(s??''));
+  const escArea=(s)=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const allSelected=()=>[...new Set(Object.values(selectedOutfitSlots).flat().filter(x=>x!==null&&x!==undefined))].filter(id=>garments.some(g=>g.id==id));
+  const tagFor=(id)=>tagDefs.find(t=>t.id===id);
+  const tagCount=(name)=>garments.filter(g=>g.tags.includes(name)).length;
+  const head=(english,title,hint,right='')=>`<div class="v8-head"><div><div class="caps muted">${english}</div><h2>${title}</h2><small>${hint}</small></div><div class="v8-row">${right}</div></div>`;
+  const backButton=`<button class="btn" data-v8="close">← 返回衣橱</button>`;
+  function open(screen){state.screen=screen;wardrobe.classList.remove('wardrobe-show-suits');wardrobe.classList.add('v8-subscreen');work.hidden=false;draw(); window.scrollTo(0,0)}
+  function close(){wardrobe.classList.remove('v8-subscreen');work.hidden=true;state.screen=''}
+  function tagList(){
+    const list=tagDefs.filter(t=>state.category==='全部'||t.group===state.category);
+    work.innerHTML=head('LABEL LIBRARY','标签管理','管理通用标签，然后为每件衣服分配。修改标签名称会同步更新关联的服装。',`${backButton}<button class="btn dark" data-v8="tag-new">＋ 新建标签</button>`)+
+      `<div class="v8-columns"><div class="v8-box"><h3>标签类型</h3><div class="v8-list">${tagCats.map(c=>`<button class="v8-chip ${state.category===c?'active':''}" data-v8="tag-group" data-val="${c}">${c}</button>`).join('')}</div><p class="v8-help">标签是服装的元数据，不属于试衣镜的快速换装分类。</p></div><div class="v8-box"><div class="v8-row" style="justify-content:space-between;margin-bottom:16px"><h3>全部标签 · ${list.length}</h3><small class="v8-help">查看 · 改名 · 删除</small></div><div class="v8-list">${list.length?list.map(t=>`<div class="v8-line"><div class="v8-grow"><strong>${esc(t.name)}</strong><small>${esc(t.group)} · 已关联 ${tagCount(t.name)} 件服装</small></div><button class="v8-mini" data-v8="tag-open" data-id="${t.id}">分配服装</button><button class="v8-mini" data-v8="tag-edit" data-id="${t.id}">编辑</button><button class="v8-mini danger" data-v8="tag-delete" data-id="${t.id}">删除</button></div>`).join(''):'<div class="v8-help">这一类还没有标签，可以新建。</div>'}</div></div></div>`;
+  }
+  function tagEditor(){
+    const tag=state.tagEditing?tagFor(state.tagEditing):null;
+    work.innerHTML=head('LABEL EDITOR',tag?'编辑标签':'新建标签','类别、名称可以更改；已关联服装的标签名将同步更新。',`<button class="btn" data-v8="tag-list">← 返回标签管理</button>`)+
+      `<form id="v8-tag-form" style="max-width:560px;display:grid;gap:20px;padding-top:25px"><label class="v8-field">标签名称<input id="v8-tag-name" value="${tag?escapeAttr(tag.name):''}" maxlength="25" required placeholder="例如：早春、学院风、通勤"></label><label class="v8-field">标签类型<select id="v8-tag-group">${tagCats.slice(1).map(cat=>`<option ${cat===(tag?.group||'风格')?'selected':''}>${cat}</option>`).join('')}</select></label><div class="v8-row"><button class="btn" type="button" data-v8="tag-list">取消</button><button class="btn dark" type="submit">${tag?'保存修改':'创建标签'}</button></div></form>`;
+  }
+  function tagDetail(){
+    const t=tagFor(state.tagId);if(!t){state.screen='tags';return draw()}
+    const linked=garments.filter(g=>g.tags.includes(t.name));
+    work.innerHTML=head('LABEL / GARMENTS',esc(t.name),`${t.group} · ${linked.length} 件衣服使用了此标签`, `<button class="btn" data-v8="tag-list">← 全部标签</button><button class="btn" data-v8="tag-edit" data-id="${t.id}">编辑标签</button>`)+
+      `<div class="v8-columns"><div class="v8-box"><h3>使用说明</h3><p class="v8-help">勾选给服装添加这个标签，取消勾选会从该单品移除。不会改变试衣中的衣服，也不会发起云端请求。</p><p class="v8-memo-flag" style="display:inline-block">修改结果仅在本次演示网页内生效</p></div><div class="v8-box"><h3>分配到单品</h3><div class="v8-list">${garments.map(g=>`<label class="v8-line"><input type="checkbox" data-v8-check-tag="${t.id}" data-g="${g.id}" ${g.tags.includes(t.name)?'checked':''} style="width:18px;height:18px"><span>${svgGarment(g)}</span><span class="v8-grow"><strong>${esc(g.name)}</strong><small>${esc(g.category)}</small></span></label>`).join('')}</div></div></div>`;
+  }
+  function garmentTagEditor(){const g=garments.find(x=>x.id===state.garmentId);if(!g){state.screen='tags';return draw()}
+    work.innerHTML=head('GARMENT / TAGS',`管理「${esc(g.name)}」的标签`,`逐项勾选关联的标签；标签本身的名称、分类和删除请到标签库统一管理。`,`<button class="btn" data-v8="close">← 返回衣橱</button><button class="btn dark" data-v8="tag-list">打开标签库</button>`)+
+       `<div class="v8-columns"><div class="v8-box" style="text-align:center"><div style="background:#f4eee5;border-radius:18px;padding:12px;max-width:165px;margin:auto">${svgGarment(g)}</div><h3 style="margin-top:18px">${esc(g.name)}</h3><p class="v8-help">${esc(g.category)}</p><div class="v8-selected">${g.tags.length?g.tags.map(t=>`<span class="v8-chip">${esc(t)}</span>`).join(''):'还没有标签'}</div></div><div class="v8-box"><h3>选择标签</h3><div class="v8-list">${tagCats.slice(1).map(c=>`<div><div class="caps muted" style="margin:16px 0 8px">${c}</div><div style="display:flex;flex-wrap:wrap;gap:9px">${tagDefs.filter(t=>t.group===c).map(t=>`<label class="v8-chip"><input type="checkbox" data-v8-check-tag="${t.id}" data-g="${g.id}" ${g.tags.includes(t.name)?'checked':''}><span>${esc(t.name)}</span></label>`).join('')||'<span class="v8-help">暂无</span>'}</div></div>`).join('')}</div></div></div>`;
+  }
+  function suitList(){work.innerHTML=head('OUTFIT COLLECTION','我的套装','这是已保存的搭配方案，不会自动生成多件衣服的真实视频。',`${backButton}<button class="btn dark" data-v8="suit-new">＋ 新建套装</button>`)+
+   `<div class="v8-suit-cards">${savedLooks.map(o=>`<button class="v8-suit-card" data-v8="suit-detail" data-id="${escapeAttr(o.id)}"><div class="v8-suit-art">${o.ids.slice(0,3).map(id=>garments.find(g=>g.id===id)).filter(Boolean).map(svgGarment).join('')}</div><strong>${esc(o.name)}</strong><small class="v8-help">${o.ids.filter(id=>garments.some(g=>g.id===id)).length} 件服装 · 点击查看详情</small></button>`).join('')}</div>${savedLooks.length?'':'<p class="v8-help">暂无套装，点击「新建套装」，从分类中选择服装。</p>'}`;}
+  function suitDetail(){const o=savedLooks.find(o=>o.id===state.suitId);if(!o){state.screen='suits';return draw()}
+    const items=o.ids.map(id=>garments.find(g=>g.id===id)).filter(Boolean);
+    work.innerHTML=head('OUTFIT / DETAIL',esc(o.name),`包含 ${items.length} 件服装 · ${esc(o.description||'尚未填写描述')}`,`<button class="btn" data-v8="suit-list">← 套装列表</button><button class="btn" data-v8="suit-edit" data-id="${escapeAttr(o.id)}">编辑套装</button><button class="btn" data-v8="suit-delete" data-id="${escapeAttr(o.id)}">删除套装</button>`)+
+    `<div class="v8-suit-picks" style="margin-top:20px">${items.map(g=>`<div class="v8-line">${svgGarment(g)}<div class="v8-grow"><strong>${esc(g.name)}</strong><small>${esc(g.category)}</small></div></div>`).join('')}</div><div class="v8-row" style="justify-content:flex-end;margin-top:24px"><button class="btn dark" data-v8="suit-use" data-id="${escapeAttr(o.id)}">应用搭配到试衣工作台</button></div>`;
+  }
+  function newDraft(id){const o=id?savedLooks.find(o=>o.id===id):null;state.draft={id:o?.id||null,revision:o?.revision,originalIds:o?[...o.ids]:[],name:o?.name||'',description:o?.description||'',ids:o?[...o.ids]:[],filter:'全部'};state.screen='suit-edit';draw()}
+  function toggleDraft(id){const d=state.draft,g=garments.find(x=>x.id===id);if(!g)return;
+    const already=d.ids.includes(id);
+    if(already){d.ids=d.ids.filter(x=>x!==id)}else{
+      if(g.category!=='饰品')d.ids=d.ids.filter(x=>garments.find(g2=>g2.id===x)?.category!==g.category);
+      if(g.category==='连衣裙')d.ids=d.ids.filter(x=>!['上装','下装'].includes(garments.find(z=>z.id===x)?.category));
+      if(g.category==='上装'||g.category==='下装')d.ids=d.ids.filter(x=>garments.find(z=>z.id===x)?.category!=='连衣裙');
+      d.ids.push(id);
+    }
+    const name=document.getElementById('v8-suit-name');if(name)d.name=name.value;
+    const desc=document.getElementById('v8-suit-desc');if(desc)d.description=desc.value;
+    draw();
+  }
+  function suitEditor(){const d=state.draft;if(!d)return;
+   work.innerHTML=head('OUTFIT COMPOSER',d.id?'编辑套装':'新建套装','直接在这个页面选择衣服、预览组合、填写名称并保存；不要求先去别的页面选好。',`<button class="btn" data-v8="suit-list">← 返回套装列表</button>`)+
+     `<form id="v8-suit-form"><div class="v8-columns"><div class="v8-box" style="display:grid;gap:15px;align-content:start"><h3>套装资料</h3><label class="v8-field">套装名称<input id="v8-suit-name" value="${escapeAttr(d.name)}" maxlength="48" required placeholder="例如：秋日校园穿搭"></label><label class="v8-field">描述 / 场合<textarea id="v8-suit-desc" maxlength="240" placeholder="例如：日常通勤，低饱和配色">${escArea(d.description)}</textarea></label><h3 style="margin-bottom:0">已选择 · ${d.ids.length} 件</h3><div class="v8-selected">${d.ids.length?d.ids.map(id=>{const g=garments.find(z=>z.id===id);return g?`<button type="button" data-v8="suit-toggle" data-id="${g.id}" title="移除单品">${esc(g.name)} ×</button>`:''}).join(''):'<span class="v8-help">先从右侧选择服装</span>'}</div><p class="v8-help">连衣裙与上装/下装互斥；外套、鞋袜可搭配；饰品可多选。保存仅记录配置，不能保证云端实际还原。</p><div class="v8-row"><button class="btn" type="button" data-v8="suit-list">取消</button><button type="submit" class="btn dark">保存套装</button></div></div><div class="v8-box"><h3>挑选搭配单品</h3><div class="v8-row">${['全部',...cateOrder].map(c=>`<button type="button" class="v8-chip ${d.filter===c?'active':''}" data-v8="suit-filter" data-val="${c}">${c}</button>`).join('')}</div><div class="v8-suit-picks">${garments.filter(g=>d.filter==='全部'||g.category===d.filter).map(g=>`<button type="button" class="v8-pick ${d.ids.includes(g.id)?'chosen':''}" data-v8="suit-toggle" data-id="${g.id}">${svgGarment(g)}<span><b>${esc(g.name)}</b><br><small>${esc(g.category)} · ${d.ids.includes(g.id)?'✓ 已选择':'＋ 添加'}</small></span></button>`).join('')}</div></div></div></form>`;
+  }
+  function draw(){if(!state.screen)return;
+    if(state.screen==='tags')tagList();else if(state.screen==='tag-edit')tagEditor();else if(state.screen==='tag-detail')tagDetail();else if(state.screen==='garment-tags')garmentTagEditor();else if(state.screen==='suits')suitList();else if(state.screen==='suit-detail')suitDetail();else if(state.screen==='suit-edit')suitEditor();
+  }
+  function deleteTag(t){showModal('删除标签',`<p>确定删除「${esc(t.name)}」？它会从 ${tagCount(t.name)} 件服装中移除，但不会删除服装。</p>`,[{text:'取消'},{text:'删除标签',variant:'dark',fn:()=>{garments.forEach(g=>g.tags=g.tags.filter(n=>n!==t.name));tagDefs=tagDefs.filter(x=>x.id!==t.id);state.screen='tags';renderWardrobe();draw();toast('标签已删除（仅演示）')}}]);}
+  function deleteSuit(o){showModal('删除套装',`<p>删除「${esc(o.name)}」只会删除保存的搭配记录，不会删除其中的任何服装。</p>`,[{text:'取消'},{text:'删除套装',variant:'dark',fn:()=>{savedLooks.splice(savedLooks.findIndex(x=>x.id===o.id),1);state.screen='suits';draw();toast('套装已删除（仅演示）')}}]);}
+  // intercept V7's placeholder buttons BEFORE its document capture handler.
+  window.addEventListener('click',e=>{
+    const actionable=e.target.closest('button');if(!actionable)return;
+    const a=actionable.dataset.action;
+    if(a==='toggle-suits'||a==='manage-tags'||a==='save-suit'||a==='suit-demo'){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(a==='manage-tags'){state.category='全部';open('tags')}
+      else if(a==='save-suit'){navigate('wardrobe');newDraft(null);open('suit-edit')}
+      else open('suits');return;
+    }
+    // Replace per-garment label-only popup with tag assignment in dedicated editor.
+    if(actionable.dataset.tag){e.preventDefault();e.stopImmediatePropagation();
+      const id=Number(actionable.dataset.tag),g=garments.find(x=>x.id===id);if(!g)return;
+      state.garmentId=id;open('garment-tags');return;
+    }
+    const v7=actionable.dataset.v7Suit;
+    if(v7){e.preventDefault();e.stopImmediatePropagation();if(v7==='create'){newDraft(null);open('suit-edit')}else if(v7==='detail'){state.suitId=actionable.dataset.id;open('suit-detail')}else if(v7==='use'){selectOutfit(actionable.dataset.id);open('suits')}else if(v7==='close'){close()}else open('suits');return}
+    const key=actionable.dataset.v8;
+    if(!key)return;e.preventDefault();e.stopImmediatePropagation();
+    if(key==='close')close();
+    else if(key==='tag-new'){state.tagEditing=null;state.screen='tag-edit';draw()}
+    else if(key==='tag-group'){state.category=actionable.dataset.val;draw()}
+    else if(key==='tag-edit'){state.tagEditing=actionable.dataset.id;state.screen='tag-edit';draw()}
+    else if(key==='tag-delete'){const t=tagFor(actionable.dataset.id);if(t)deleteTag(t)}
+    else if(key==='tag-open'){state.tagId=actionable.dataset.id;state.screen='tag-detail';draw()}
+    else if(key==='tag-list'){state.screen='tags';draw()}
+    else if(key==='suit-new'){newDraft(null)}
+    else if(key==='suit-list'){state.screen='suits';draw()}
+    else if(key==='suit-detail'){state.suitId=actionable.dataset.id;state.screen='suit-detail';draw()}
+    else if(key==='suit-edit'){newDraft(actionable.dataset.id)}
+    else if(key==='suit-filter'){const d=state.draft;d.name=document.getElementById('v8-suit-name').value;d.description=document.getElementById('v8-suit-desc').value;d.filter=actionable.dataset.val;draw()}
+    else if(key==='suit-toggle'){toggleDraft(Number(actionable.dataset.id))}
+    else if(key==='suit-delete'){const o=savedLooks.find(o=>o.id===actionable.dataset.id);if(o)deleteSuit(o)}
+    else if(key==='suit-use'){const id=actionable.dataset.id;selectOutfit(id);toast('已应用搭配（不发送到云端）');navigate('studio');close()}
+  },true);
+  window.addEventListener('submit',e=>{
+    const form=e.target;if(!form)return;
+    if(form.id==='v8-tag-form'){
+      e.preventDefault();e.stopImmediatePropagation();const name=document.getElementById('v8-tag-name').value.trim();const group=document.getElementById('v8-tag-group').value;
+      if(!name){toast('请输入标签名称');return}
+      if(tagDefs.some(t=>t.name===name&&t.id!==state.tagEditing)){toast('该标签已存在，请使用现有标签');return}
+      const t=tagFor(state.tagEditing);if(t){garments.forEach(g=>g.tags=g.tags.map(n=>n===t.name?name:n));t.name=name;t.group=group}else tagDefs.push({id:'tag-custom-'+Date.now(),name,group});
+      state.tagEditing=null;state.screen='tags';renderWardrobe();draw();toast('标签已保存（仅演示）');
+    }
+    if(form.id==='v8-suit-form'){
+      e.preventDefault();e.stopImmediatePropagation();const d=state.draft;d.name=document.getElementById('v8-suit-name').value.trim();d.description=document.getElementById('v8-suit-desc').value.trim();
+      if(!d.name){toast('请填写套装名称');return}if(d.ids.length===0){toast('套装至少需要一件衣服');return}
+      if(d.id){const o=savedLooks.find(x=>x.id===d.id);if(!o){toast('未找到套装');return}o.name=d.name;o.description=d.description;o.ids=[...d.ids];state.suitId=o.id;}
+      else{const id='v8-'+Date.now();savedLooks.push({id,name:d.name,description:d.description,ids:[...d.ids],tags:[]});state.suitId=id}
+      state.screen='suit-detail';draw();toast('套装已保存（本地演示）');
+    }
+  },true);
+  window.addEventListener('change',e=>{
+    const box=e.target.closest('input[data-v8-check-tag]');if(!box)return;
+    e.stopImmediatePropagation();const t=tagFor(box.dataset.v8CheckTag);const g=garments.find(g=>g.id===Number(box.dataset.g));if(!t||!g)return;
+    if(box.checked&&!g.tags.includes(t.name))g.tags.push(t.name);
+    if(!box.checked)g.tags=g.tags.filter(s=>s!==t.name);
+    renderWardrobe();draw();toast('已更新服装标签（仅演示）');
+  },true);
+  // When normal wardrobe navigation occurs, close the detail page.
+  window.addEventListener('click',e=>{
+    const pg=e.target.closest('[data-page]');if(pg && pg.dataset.page!=='wardrobe')queueMicrotask(()=>close());
+  },false);
+
+  window.V9Workspace={state,draw,open,close,newDraft,get tags(){return tagDefs},set tags(value){tagDefs=value}};
+  // V9: role-isolated automatic-memory design prototype (no AI API, no persistence).
+  const v9Files={};let v9ActiveFile='MEMORY',v9Dirty=false,v9DiffIndex=-1;
+  const v9Proposed=[
+    '用户喜欢换装游戏式的纵向衣橱，要求先展示服装分类。',
+    '用户希望试衣镜保持主体画面大小，不被衣橱面板挤小。',
+    '用户希望不同 AI 角色拥有独立的日记与长期记忆。'
+  ];
+  function v9Role(){return typeof v5ProfileRole==='string'?v5ProfileRole:(typeof activeCharacterId==='string'?activeCharacterId:'nova')}
+  function v9Safe(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+  function v9Template(role){const c=getChar(role)||characters[0];return {
+    SOUL:`# SOUL · ${c.name}\n\n## 身份与背景\n${c.title||'专属 AI 角色'}\n${c.backstory||''}\n\n## 性格与说话方式\n${c.personality||'自然、真诚'}\n${c.speech||''}\n\n## 与用户的关系\n${c.relation||'朋友'}；称呼：${c.nickname||'你'}\n${c.story||''}\n\n## 相处边界\n尊重用户设定，不编造真实共同经历。`,
+    MEMORY:`# MEMORY · ${c.name}\n\n## 长期记忆\n${(memories[c.id]||[]).map(m=>'- '+(typeof m==='string'?m:m.text||m.content||'')).join('\n')||'- 尚无长期记忆'}\n\n## 整理说明\n本文件只记录具有长期价值的信息，不等同于聊天记录或角色日记。`
+  }}
+  function v9Data(role){if(!v9Files[role]){const x=v9Template(role);v9Files[role]={SOUL:x.SOUL,MEMORY:x.MEMORY,auto:true,counter:0,blocked:new Set(),versions:[{n:1,content:x.MEMORY,reason:'初始角色记忆',source:'初始化演示',time:new Date().toLocaleString('zh-CN')}],updated:'尚未自动整理'}}return v9Files[role]}
+  function v9Lines(text){const s=String(text).split('\n');const start=s.findIndex(x=>x.trim()==='## 长期记忆');if(start<0)return [];const out=[];for(let i=start+1;i<s.length;i++){if(/^##\s/.test(s[i]))break;if(/^\s*-\s+/.test(s[i]))out.push(s[i].replace(/^\s*-\s+/,'').trim())}return out.filter(x=>x!=='尚无长期记忆'&&x)}
+  function v9ReplaceList(text,items){const marker='## 长期记忆';let s=text;if(!s.includes(marker))s+=`\n\n${marker}\n`;const start=s.indexOf(marker)+marker.length;const tail=s.slice(start);const next=tail.search(/\n##\s/);const suffix=next>=0?tail.slice(next):'';return s.slice(0,start)+'\n'+(items.length?items.map(x=>'- '+x).join('\n'):'- 尚无长期记忆')+'\n'+suffix}
+  function v9Commit(d,next,reason,source){if(d.MEMORY===next)return false;d.MEMORY=next;const n=d.versions[d.versions.length-1].n+1;d.versions.push({n,content:next,reason,source,time:new Date().toLocaleString('zh-CN')});d.updated=`v${n} · ${reason}`;v9DiffIndex=-1;return true}
+  function v9Diff(a,b){const aL=a.split('\n'),bL=b.split('\n');const added=bL.filter(x=>x.trim()&&!aL.includes(x));const removed=aL.filter(x=>x.trim()&&!bL.includes(x));return `<div class="v9-diff"><b>与当前版本的内容差异</b>${removed.map(x=>`<p class="v9-del">− ${v9Safe(x)}</p>`).join('')}${added.map(x=>`<p class="v9-add">+ ${v9Safe(x)}</p>`).join('')||(!removed.length?'<p>没有文本差异。</p>':'')}</div>`}
+  function v9Markup(){const id=v9Role(),c=getChar(id),d=v9Data(id),items=v9Lines(d.MEMORY),isMem=v9ActiveFile==='MEMORY';if(v9DiffIndex>=d.versions.length)v9DiffIndex=-1;
+    return `<div class="v8-head"><div><div class="caps muted">CHARACTER ARCHIVE / ${v9Safe(c?.name||id)}</div><h2>角色档案 · SOUL 与记忆</h2><small>只操作 ${v9Safe(c?.name||id)} 的独立内容。角色日记在角色档案的「角色日记」子页面。</small></div><span class="v8-memo-flag">前端交互演示 · 不调用 AI</span></div>
+    <div class="v8-soul-layout"><aside class="v8-list v9-sidebar"><button class="v8-file ${!isMem?'active':''}" data-v9-file="SOUL"><strong>SOUL.md</strong><small>身份、性格、关系与行为边界<br>只由用户决定内容</small></button><button class="v8-file ${isMem?'active':''}" data-v9-file="MEMORY"><strong>MEMORY.md</strong><small>重要偏好与经历<br>AI 自动整理，可修改撤回</small></button><div class="v9-help">两份文件互相独立。AI 永远不因普通聊天自动修改 SOUL。</div></aside>
+    <section class="v8-box v9-editor-card"><div class="v9-file-head"><div><span class="caps muted">${isMem?'LONG-TERM MEMORY':'CHARACTER IDENTITY'}</span><h3>${v9ActiveFile}.md</h3></div>${isMem?`<button class="v9-switch ${d.auto?'on':''}" data-v9-act="toggle" aria-pressed="${d.auto}">${d.auto?'● 自动更新：开启':'○ 自动更新：暂停'}</button>`:'<span class="v8-memo-flag">人工设定 · 禁止自动覆盖</span>'}</div>
+    <textarea id="v9-edit" class="v8-editor" aria-label="编辑 ${v9ActiveFile} 文件" spellcheck="false">${v9Safe(d[v9ActiveFile])}</textarea><div class="v8-editor-footer"><span id="v9-status" class="v8-help" style="margin-right:auto">本地页面演示 · 未保存到磁盘</span><button class="v8-mini" data-v9-act="export">导出 .md</button><button class="v8-mini" data-v9-act="reset">放弃编辑</button><button class="v8-mini primary" data-v9-act="save">保存修改</button></div>
+    ${isMem?`<div class="v9-sections"><div class="v9-section"><div class="v9-title"><h4>自动整理</h4><span class="v8-memo-flag">${v9Safe(d.updated)}</span></div><p>对话结束后，AI 可提炼有长期价值的信息，自动更新此角色的 MEMORY。此处点击按钮模拟一次事件，不会访问真实聊天或外部模型。</p><button class="v8-mini primary" data-v9-act="simulate" ${d.auto?'':'disabled'}>✧ 模拟聊天结束 → 自动整理</button><p class="v9-small">禁止保存：密码、API Key、身份证及银行卡信息、具体医疗记录、私密照片等。用户人工删除的条目不应被立即写回。</p></div><div class="v9-section"><div class="v9-title"><h4>已保存记忆 · ${items.length} 条</h4></div><div class="v9-memories">${items.map((m,i)=>`<div class="v9-memory-item"><span>${v9Safe(m)}</span><div class="v9-item-acts"><button class="v8-mini" data-v9-act="delete" data-i="${i}">移除</button><button class="v8-mini danger" data-v9-act="purge" data-i="${i}">彻底删除</button></div></div>`).join('')||'<p class="v9-small">暂无记忆，你可以手动添加或演示自动整理。</p>'}</div></div></div>
+    <section class="v9-history"><div class="v9-title"><h4>版本历史</h4><span class="v9-small">每次更新、编辑、删除和恢复都会形成新版本</span></div><div class="v9-history-grid"><div class="v9-history-list">${[...d.versions].reverse().map((v,i)=>{const ix=d.versions.length-i-1;return `<button class="v9-ver ${v9DiffIndex===ix?'active':''}" data-v9-act="inspect" data-i="${ix}"><b>v${v.n} · ${v9Safe(v.reason)}</b><small>${v9Safe(v.time)}</small></button>`}).join('')}</div><div class="v9-history-preview">${v9DiffIndex<0?'<p class="v9-small">选择一个历史版本，查看与当前文件的差异，并决定是否恢复。</p>':`<p>v${d.versions[v9DiffIndex].n} · ${v9Safe(d.versions[v9DiffIndex].reason)}<br><small>来源：${v9Safe(d.versions[v9DiffIndex].source)}</small></p>${v9Diff(d.versions[v9DiffIndex].content,d.MEMORY)}<button class="v8-mini" data-v9-act="restore" data-i="${v9DiffIndex}">恢复至此版本</button>`}</div></div></section>`:''}</section></div>`}
+  function v9Patch(){const section=document.getElementById('v5-profile-section');if(!section||typeof v5ProfileTab==='undefined'||v5ProfileTab!=='memory'||document.getElementById('v5-role-profile')?.hidden)return;section.innerHTML=v9Markup();v9Dirty=false}
+  window.addEventListener('click',e=>{const nav=e.target.closest('[data-v5-profile-tab]'),opening=e.target.closest('[data-v5-role-open]');if(!window.V9_READY&&(nav?.dataset.v5ProfileTab==='memory'||opening))setTimeout(()=>{if(window.V9_READY)return;v9ActiveFile='MEMORY';v9DiffIndex=-1;v9Patch()},0);
+    const sw=e.target.closest('[data-v9-file]');if(sw){e.preventDefault();e.stopImmediatePropagation();if(v9Dirty&&!confirm('有未保存修改，确定切换文件？'))return;v9ActiveFile=sw.dataset.v9File;v9Patch();return}
+    const btn=e.target.closest('button[data-v9-act]');if(!btn)return;e.preventDefault();e.stopImmediatePropagation();const id=v9Role(),d=v9Data(id),act=btn.dataset.v9Act,txt=document.getElementById('v9-edit')?.value??'';
+    if(act==='save'){if(v9ActiveFile==='MEMORY')v9Commit(d,txt,'用户手动编辑','角色工坊');else d.SOUL=txt;v9Patch();toast('已保存到当前页面的演示状态（未写入磁盘）')}
+    if(act==='reset'){if(!v9Dirty||confirm('确定放弃当前编辑？'))v9Patch()}
+    if(act==='toggle'){d.auto=!d.auto;v9Patch();toast(d.auto?'已开启自动整理演示':'该角色的自动整理已暂停')}
+    if(act==='simulate'){if(!d.auto){toast('请先启用自动整理');return}const old=v9Lines(d.MEMORY);const candidate=v9Proposed.find(x=>!old.includes(x)&&!d.blocked.has(x));if(!candidate){toast('没有新的可安全保存的长期信息');return}const next=v9ReplaceList(d.MEMORY,[...old,candidate]);v9Commit(d,next,'AI 自动提炼新记忆','演示聊天完成事件');v9Patch();toast('已自动更新 MEMORY · 可从历史版本撤销')}
+    if(act==='delete'){const items=v9Lines(d.MEMORY),i=Number(btn.dataset.i),removed=items[i];if(!removed||!confirm('从当前记忆移除此条？旧版本中仍可恢复。需要连历史一起删除，请使用「彻底删除」。'))return;d.blocked.add(removed);items.splice(i,1);v9Commit(d,v9ReplaceList(d.MEMORY,items),'用户移除记忆','用户操作');v9Patch();toast('已从当前记忆移除 · 可从历史版本恢复')}
+    if(act==='purge'){const items=v9Lines(d.MEMORY),removed=items[Number(btn.dataset.i)];if(!removed||!confirm('此操作会在演示中从当前内容和所有版本快照中移除该条记忆，无法通过版本恢复。确认彻底删除？'))return;d.blocked.add(removed);d.versions.forEach(v=>{v.content=v9ReplaceList(v.content,v9Lines(v.content).filter(x=>x!==removed))});const next=v9ReplaceList(d.MEMORY,items.filter(x=>x!==removed));v9Commit(d,next,'用户彻底删除记忆','用户操作');v9Patch();toast('演示删除完成：当前记忆与版本快照已同步清理')}
+    if(act==='inspect'){v9DiffIndex=Number(btn.dataset.i);v9Patch()}
+    if(act==='restore'){const ver=d.versions[Number(btn.dataset.i)];if(!ver||!confirm(`恢复为 v${ver.n} 的 MEMORY 内容？当前内容会保留在版本历史中。`))return;v9Commit(d,ver.content,`用户恢复 v${ver.n}`,'用户操作');v9Patch();toast('已恢复旧版本，当前状态另存新版本')}
+    if(act==='export'){const blob=new Blob([txt],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${getChar(id)?.name||id}-${v9ActiveFile}.md`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+  },true);
+  window.addEventListener('input',e=>{if(e.target.id==='v9-edit'){v9Dirty=true;const t=document.getElementById('v9-status');if(t)t.textContent='有未保存修改'}});
+  window.V9Archive={files:v9Files,patch:v9Patch,lines:v9Lines,get role(){return v9Role()},get kind(){return v9ActiveFile},set dirty(value){v9Dirty=value},get dirty(){return v9Dirty},get index(){return v9DiffIndex},set index(value){v9DiffIndex=value}};
+  const v9OldTab=showCompanionTab;showCompanionTab=function(tab){v9OldTab(tab);if(tab==='memory'&&!window.V9_READY)setTimeout(()=>{if(!window.V9_READY)v9Patch();},0)};
+
+})();
+
+</script>
+<script type="module" src="/studio/v9-live.js?v=8506df3631ca"></script></body>
+</html>

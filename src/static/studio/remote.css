@@ -1,0 +1,155 @@
+/* Shared by the studio's pairing dialog and the independent controller. */
+.remote-surface {
+  --remote-ink: #141416;
+  --remote-line: #deded8;
+  --remote-muted: #626268;
+  --remote-soft: #f2f1ed;
+  color: var(--remote-ink);
+  font: 400 16px/1.5 var(--font-sans, "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.remote-surface, .remote-surface * { box-sizing: border-box; }
+.remote-surface [hidden] { display: none !important; }
+#remote-controller {
+  margin: 0;
+  padding: max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  background: #f6f6f3;
+  min-height: 100dvh;
+}
+#remote-controller main { max-width: 460px; margin: 0 auto; }
+#remote-controller header {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--remote-line);
+  padding: 6px 0 18px;
+  margin-bottom: clamp(24px, 5dvh, 54px);
+}
+#remote-controller h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font: 500 23px/1.1 Georgia, serif;
+  letter-spacing: -.04em;
+}
+#remote-controller h1 span { font: 550 14px/1.4 system-ui,sans-serif; letter-spacing: 0; }
+#remote-badge { font-size: 13px; color: #226442; white-space: nowrap; }
+#remote-badge::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2b7a56;
+  margin-right: 6px;
+}
+#fv-tools.remote-linked { box-shadow: inset 0 0 0 2px #2b7a56; }
+.remote-dialog {
+  width: min(410px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid var(--remote-line);
+  border-radius: 22px;
+  padding: clamp(20px, 5vw, 32px);
+  margin: auto;
+  background: #fff;
+  box-shadow: 0 20px 68px #16161724;
+  overscroll-behavior: contain;
+}
+.remote-dialog::backdrop { background: #17171959; }
+.remote-panel { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.remote-surface :is(h2,p) { margin: 0; letter-spacing: normal; }
+.remote-surface h2 { color: var(--remote-ink); font-family: inherit; font-weight: 600; font-size: 26px; line-height: 1.3; }
+.remote-dialog h2 { padding-right: 34px; font-size: 23px; }
+.remote-surface p { font-size: 15px; color: #47474c; line-height: 1.7; }
+.remote-surface p.remote-muted, #remote-result, .remote-surface p.remote-number {
+  color: var(--remote-muted);
+  font-size: 14px;
+}
+.remote-surface .remote-number { font-variant-numeric: tabular-nums; }
+#remote-result { min-height: 1.6em; }
+#remote-qr { display: block; width: min(212px, 100%); aspect-ratio: 1; height: auto; justify-self: center; image-rendering: pixelated; }
+#remote-timer { text-align: center; font-variant-numeric: tabular-nums; }
+.remote-pin {
+  font: 500 clamp(30px, 10vw, 42px)/1.3 Consolas, monospace;
+  letter-spacing: .14em;
+  text-align: center;
+  padding: 12px 0;
+  background: var(--remote-soft);
+  border-radius: 12px;
+}
+#remote-controller form { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+#remote-controller label { margin-top: 8px; font-size: 14px; font-weight: 550; }
+#remote-controller input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  border: 1px solid #c8c8c3;
+  border-radius: 12px;
+  font: inherit;
+}
+#remote-error { color: #a53535; min-height: 20px; }
+.remote-surface :is(.remote-button,.remote-row,.remote-close) {
+  color: var(--remote-ink);
+  background: #fff;
+  min-height: 50px;
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--remote-line);
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  transition: background .16s ease, transform .16s ease;
+}
+.remote-surface .remote-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0;
+  width: 44px;
+  min-height: 44px;
+  font-size: 26px;
+  font-weight: 400;
+  border: 0;
+  border-radius: 50%;
+}
+.remote-surface .remote-primary { background: var(--remote-ink); color: white; border-color: var(--remote-ink); }
+.remote-surface .remote-danger { background: #fff2f2; color: #9f2c2c; border-color: #e7b7b7; }
+.remote-surface .remote-quiet { background: transparent; }
+.remote-surface .remote-button:disabled { cursor: default; color: var(--remote-muted); background: var(--remote-soft); border-color: var(--remote-line); }
+.remote-surface :focus-visible { outline: 3px solid #427663; outline-offset: 2px; }
+.remote-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.remote-pair .remote-button { font-size: 18px; min-height: 72px; }
+#remote-list { display: grid; gap: 8px; }
+.remote-surface .remote-row {
+  display: grid;
+  text-align: left;
+  gap: 12px;
+  grid-template-columns: 32px minmax(0,1fr);
+  justify-content: start;
+  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 500;
+}
+.remote-row span:first-child { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--remote-muted); }
+.remote-row[aria-pressed=true] { border-color: var(--remote-ink); cursor: default; }
+.remote-row:disabled:not([aria-pressed=true]) { cursor: default; color: var(--remote-muted); }
+@media (hover:hover) {
+  .remote-surface :is(button:enabled,a):hover { transform: translateY(-1px); background: #ecece6; }
+  .remote-surface .remote-primary:is(:enabled,a):hover { background: #333336; }
+  .remote-surface .remote-danger:enabled:hover { background: #f9dede; }
+}
+.remote-surface :is(button:enabled,a):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .remote-surface :is(button,a) { transition: none !important; transform: none !important; }
+}

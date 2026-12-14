@@ -1,0 +1,23 @@
+.fv-share-image {
+  display: block;
+  width: 100%;
+  max-height: 54dvh;
+  object-fit: contain;
+  margin: 0 auto 16px;
+  background: #f4f2ed;
+  border-radius: 12px;
+}
+.fv-room .fv-share-notice { margin: 8px 0; }
+.fv-share-claim { margin: 14px 0 24px; }
+.fv-share-code { text-align: center; padding: 0 0 18px; }
+.fv-share-code output {
+  display: inline-block;
+  font: 600 clamp(17px,4.1vw,28px)/1.8 ui-monospace, Consolas, monospace;
+  user-select: all;
+  letter-spacing: .03em;
+  color: var(--fv-sage);
+}
+@media (max-width: 540px) {
+  .fv-share-claim { align-items: stretch; flex-direction: column; }
+  .fv-room [data-fv-do^="share-"] { min-height: 44px; }
+}

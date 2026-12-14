@@ -1,0 +1,579 @@
+/* ==========================================================================
+   FitVision 2.0 - Atelier Luxury Cashmere Light Design System
+   UI/UX Pro Max + Editorial Web Design Standards
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Color Tokens */
+    --fv-bg-base: #FDFBF7;
+    --fv-bg-surface: #FFFFFF;
+    --fv-bg-elevated: #F7F4EE;
+    --fv-bg-subtle: #F3EFE6;
+    
+    --fv-text-primary: #18181B;
+    --fv-text-secondary: #52525B;
+    --fv-text-muted: #71717A;
+    --fv-text-light: #A1A1AA;
+    
+    --fv-border-subtle: #F0EDE6;
+    --fv-border-default: #E7E2D8;
+    --fv-border-active: #18181B;
+    
+    --fv-accent-gold: #C59B27;
+    --fv-accent-amber: #D97706;
+    --fv-accent-dark: #18181B;
+    
+    /* Typography Tokens */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px rgba(24, 24, 27, 0.05);
+    --shadow-card: 0 8px 30px -4px rgba(24, 24, 27, 0.07);
+    --shadow-floating: 0 16px 40px -8px rgba(24, 24, 27, 0.12);
+    --shadow-glow: 0 0 25px rgba(197, 155, 39, 0.15);
+}
+
+html {
+    font-size: 15px;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--fv-bg-base);
+    background-image: 
+        radial-gradient(circle at 10% 12%, rgba(245, 240, 232, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 90% 18%, rgba(242, 238, 230, 0.7) 0%, transparent 40%),
+        linear-gradient(180deg, #FCFBF9 0%, #F5F3EF 100%);
+    background-attachment: fixed;
+    font-family: var(--font-sans);
+    color: var(--fv-text-primary);
+    overflow-x: hidden;
+}
+
+/* Quasar & NiceGUI Overrides */
+.q-btn .q-icon,
+.q-btn--flat .q-icon {
+    color: inherit !important;
+}
+
+.q-field--outlined.q-field--focused .q-field__control {
+    border-color: var(--fv-text-primary) !important;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.atelier-header {
+    height: 56px;
+    background: rgba(253, 251, 247, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--fv-border-default);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: all 0.25s ease;
+}
+
+.atelier-brand-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fv-text-primary);
+}
+
+.nav-tab-btn {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--fv-text-secondary);
+}
+
+.nav-tab-btn:hover {
+    color: var(--fv-text-primary);
+    background: rgba(24, 24, 27, 0.04);
+}
+
+.nav-tab-btn.active {
+    color: #FFFFFF;
+    background: var(--fv-text-primary);
+    box-shadow: 0 2px 8px rgba(24, 24, 27, 0.15);
+}
+
+/* ==========================================================================
+   Studio Runway 6:4 Golden Ratio Viewport
+   ========================================================================== */
+.runway-wrapper {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    box-sizing: border-box;
+}
+
+.runway-grid {
+    display: grid;
+    grid-template-columns: minmax(460px, 58%) minmax(360px, 42%);
+    gap: 24px;
+    align-items: center;
+    min-height: calc(100vh - 96px);
+}
+
+@media (max-width: 1024px) {
+    .runway-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Master Studio Mirror (Left 58%) */
+.studio-mirror-container {
+    background: #09090B;
+    border-radius: 28px;
+    box-shadow: 0 24px 50px -12px rgba(24, 24, 27, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 3 / 4;
+    max-height: calc(100vh - 120px);
+    margin: 0 auto;
+}
+
+.mirror-video-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scaleX(-1);
+    transition: opacity 0.3s ease;
+}
+
+.mirror-placeholder-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #A1A1AA;
+}
+
+/* Floating Dock Capsule at Mirror Bottom */
+.mirror-floating-dock {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(231, 226, 216, 0.95);
+    border-radius: 9999px;
+    box-shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.35);
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 30;
+    width: max-content;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.dock-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+    color: var(--fv-text-primary);
+    white-space: nowrap !important;
+    flex-shrink: 0;
+}
+
+.dock-action-btn .q-btn__content {
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+}
+
+.dock-action-btn:hover {
+    background: rgba(24, 24, 27, 0.06);
+    transform: translateY(-1px);
+}
+
+.dock-action-btn.primary {
+    background: var(--fv-text-primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.2);
+}
+
+.dock-action-btn.primary:hover {
+    background: #27272A;
+}
+
+/* Boutique Wardrobe Rack (Right 42%) */
+.boutique-rack-container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--fv-border-default);
+    border-radius: 28px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow: hidden;
+    height: 100%;
+    max-height: calc(100vh - 120px);
+}
+
+.rack-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--fv-border-subtle);
+}
+
+.rack-category-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 0 16px 0;
+    scrollbar-width: none;
+}
+
+.rack-category-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.category-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--fv-border-default);
+    background: var(--fv-bg-surface);
+    color: var(--fv-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.category-pill:hover {
+    border-color: var(--fv-text-primary);
+    color: var(--fv-text-primary);
+}
+
+.category-pill.active {
+    background: var(--fv-text-primary);
+    color: #FFFFFF;
+    border-color: var(--fv-text-primary);
+}
+
+/* Dual Column Waterfall Gallery */
+.boutique-waterfall-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.garment-card {
+    background: #FFFFFF;
+    border: 1px solid var(--fv-border-subtle);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 8px -2px rgba(24, 24, 27, 0.04);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.garment-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--fv-border-active);
+    box-shadow: 0 12px 28px -6px rgba(24, 24, 27, 0.1);
+}
+
+.garment-card.worn {
+    border: 2px solid var(--fv-text-primary);
+    box-shadow: 0 8px 24px -4px rgba(24, 24, 27, 0.14);
+}
+
+.garment-thumb-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--fv-bg-elevated);
+    overflow: hidden;
+    position: relative;
+}
+
+.garment-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.garment-card:hover .garment-thumb {
+    transform: scale(1.04);
+}
+
+.garment-badge-worn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--fv-text-primary);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+.garment-info-box {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.garment-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fv-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.garment-sub {
+    font-size: 12px;
+    color: var(--fv-text-muted);
+}
+
+/* Worn Slot Tray at Boutique Bottom */
+.worn-tray-container {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fv-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.worn-chips-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.worn-chip {
+    background: var(--fv-bg-elevated);
+    border: 1px solid var(--fv-border-default);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   Zero-Occlusion Fullscreen Digital Mirror (Camera Viewfinder Experience)
+   ========================================================================== */
+.fullscreen-mirror-wrapper {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: #000000 !important;
+    z-index: 9999 !important;
+    overflow: hidden !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fullscreen-video-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scaleX(-1);
+}
+
+/* Top Exit Button (Clear & Unoccluded) */
+.fullscreen-exit-btn {
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10001;
+}
+
+.fullscreen-exit-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+/* Intelligent Auto-Hiding HUD Dock */
+.fullscreen-hud-dock {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(18, 18, 20, 0.75);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease;
+}
+
+.fullscreen-hud-dock.hud-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.hud-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.hud-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================================================
+   AI Stylist Drawer (High Legibility & No Giant Blank Space)
+   ========================================================================== */
+.stylist-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.2);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.stylist-drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.stylist-drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 460px;
+    max-width: 90vw;
+    background: #FFFFFF;
+    box-shadow: -10px 0 40px rgba(24, 24, 27, 0.12);
+    border-left: 1px solid var(--fv-border-default);
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.stylist-drawer-panel.open {
+    transform: translateX(0);
+}
+
+.stylist-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--fv-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stylist-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Crucial Fix: Standard 15px/16px Font Size */
+.stylist-content-card {
+    background: var(--fv-bg-elevated);
+    border: 1px solid var(--fv-border-default);
+    border-radius: 20px;
+    padding: 18px 20px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--fv-text-primary);
+}
+
+.stylist-title-editorial {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--fv-text-primary);
+    margin-bottom: 8px;
+}

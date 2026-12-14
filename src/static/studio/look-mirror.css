@@ -1,0 +1,40 @@
+.fv-mirror-camera,.fv-mirror-bar,.fv-mirror-option,.fv-mirror-review li{
+  display:flex;align-items:center;gap:12px;min-width:0;
+}
+.fv-mirror-camera,.fv-mirror-bar{justify-content:space-between;flex-wrap:wrap}
+.fv-mirror-camera h3{margin:0 0 4px}
+.fv-mirror-bar{justify-content:flex-start;padding:14px 0 20px;border-bottom:1px solid var(--fv-line)}
+.fv-mirror-live{padding-top:20px}
+.fv-mirror-live p{padding:6px 0 16px}
+.fv-mirror-options{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:10px 0;
+}
+.fv-mirror-option{align-items:flex-start;gap:5px;padding:15px 0;cursor:pointer}
+.fv-mirror-option:has(:disabled){cursor:default;color:#777}
+.fv-mirror-option input{margin-top:2px!important}
+.fv-mirror-option small{margin-top:5px}
+.fv-mirror-option strong{font-size:14px}
+.fv-mirror-review{padding:16px 0 4px;border-top:1px solid var(--fv-line)}
+.fv-mirror-review ol{list-style:none;margin:4px 0 0;padding:0}
+.fv-mirror-review li{padding:8px 0;border-bottom:1px solid var(--fv-line);overflow-wrap:anywhere}
+.fv-mirror-review li>div:last-child{min-width:0}
+.fv-mirror-hud{
+  position:absolute;top:74px;left:20px;z-index:6;max-width:calc(100% - 40px);
+  display:flex;align-items:center;gap:9px;background:rgb(17 27 25 / .9);color:white;
+  font-size:clamp(15px,1.45vw,22px);font-variant-numeric:tabular-nums;
+  line-height:1.45;border:1px solid rgb(255 255 255 / .22);padding:9px 12px 9px 15px;border-radius:16px;
+}
+.fv-mirror-hud small{display:block;color:#a2dbcb;font-size:12px;letter-spacing:.04em}
+.fv-mirror-hud button{
+  background:transparent;color:#fff;border:1px solid rgb(255 255 255 / .35);font:inherit;
+  font-size:13px;min-height:42px;white-space:nowrap;border-radius:10px;padding:7px 11px;cursor:pointer;
+}
+.fv-mirror-hud button:hover{background:rgb(255 255 255 / .12)}
+.fv-mirror-fit :is(#figure-stage,#full-figure)>:is(video,canvas){object-fit:contain!important}
+@media(max-width:660px){
+  .fv-mirror-options{grid-template-columns:1fr}
+  .fv-mirror-option{padding:11px 0}
+  .fv-mirror-hud{top:63px;left:10px;max-width:calc(100% - 20px);padding:7px 8px 7px 12px}
+  .fv-mirror-camera>div{flex:1 1 145px}
+  .fv-mirror-bar{gap:7px}
+}

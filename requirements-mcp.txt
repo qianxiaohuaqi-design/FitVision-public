@@ -1,0 +1,2 @@
+# Optional stdio tools. The FitVision web server runs without the MCP SDK.
+mcp==1.29.1

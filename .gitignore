@@ -1,0 +1,54 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local user data
+data/
+uploads/
+
+# Dependencies and builds
+node_modules/
+.venv/
+venv/
+dist/
+build/
+.next/
+
+# Test and tool output
+__pycache__/
+*.py[cod]
+coverage/
+.pytest_cache/
+playwright-report/
+test-results/
+tmp/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local recovery artifacts and test evidence
+/backups/
+
+# Optional local runtimes and recovery files
+/src/static/mediapipe/
+/local-preview/
+*.sqlite*
+*.db
+*.zip
+*.bak
+*.pfx
+*.p12
+*.crt
+*.jks
+*.har
+*.session
+*.token
